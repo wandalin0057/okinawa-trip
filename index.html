@@ -408,6 +408,24 @@ footer svg{width:120px;height:auto;display:block;margin:0 auto 6px}
 .src{display:inline-block;font-size:12px;border:2px solid var(--ink);border-radius:999px;padding:0 6px;margin:0 2px;vertical-align:1px;line-height:1.4}
 .src.official{background:var(--green)} .src.listing{background:var(--water)} .src.est{background:var(--paper);border-style:dashed}
 .cost-note{margin-top:14px}
+
+/* ---------- 找我附近的 ---------- */
+.near-card{padding:14px 12px}
+.near-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+@media (max-width:360px){ .near-btn{font-size:12px !important} }
+.near-btn{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
+  min-height:76px;padding:8px 2px;border:2.5px solid var(--ink);border-radius:var(--r-md);
+  background:var(--paper);text-decoration:none;font-size:13px;line-height:1.2;text-align:center;white-space:nowrap;letter-spacing:-.02em;
+  transition:transform .15s, background .15s;
+}
+.near-btn svg{width:30px;height:30px}
+.near-btn:hover{background:var(--yellow-l)}
+.near-btn:active{transform:scale(.94)}
+.near-btn:focus-visible{outline:3px dashed var(--coral);outline-offset:2px}
+.near-btn.busy{background:var(--yellow);animation:bob 1s ease-in-out infinite}
+.near-status{margin-top:10px;font-size:13px;color:#6B6563;min-height:1.4em}
+@media (min-width:640px){ .near-btn{min-height:96px;font-size:15px} .near-btn svg{width:38px;height:38px} }
 @media (min-width:640px){ .ppl{grid-template-columns:repeat(4,minmax(0,1fr))} }
 
 /* ---------- 確認視窗 ---------- */
@@ -455,6 +473,7 @@ footer svg{width:120px;height:auto;display:block;margin:0 auto 6px}
   </a>
   <ul>
     <li><a class="link" href="#home">首頁</a></li>
+    <li><a class="link" href="#nearby">附近</a></li>
     <li><a class="link" href="#flights">航班</a></li>
     <li><a class="link" href="#weather">天氣</a></li>
     <li><a class="link" href="#days">行程</a></li>
@@ -571,6 +590,36 @@ footer svg{width:120px;height:auto;display:block;margin:0 auto 6px}
         <div class="cd-box"><b id="cd-m">--</b><small>分</small></div>
         <div class="cd-box"><b id="cd-s">--</b><small>秒</small></div>
       </div>
+    </div>
+  </section>
+
+  <!-- ========== 找我附近的 ========== -->
+  <section id="nearby">
+    <h2 class="sec-title"><span class="dot" style="background:#B9DAA5"><svg viewBox="0 0 24 24"><path d="M12 22s-7-7.2-7-12a7 7 0 0 1 14 0c0 4.8-7 12-7 12z" fill="#F2A497" stroke="#3E3A39" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="10" r="2.6" fill="#FFFCF6" stroke="#3E3A39" stroke-width="2"/></svg></span>找我附近的</h2>
+    <div class="card near-card">
+      <div class="near-grid" id="near-grid">
+        <a class="near-btn" data-q="ラーメン" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%83%A9%E3%83%BC%E3%83%A1%E3%83%B3" target="_blank" rel="noopener">
+          <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M27 4L19 16M32 7L22 17" stroke="#3E3A39" stroke-width="2.5" stroke-linecap="round"/><path d="M6 18h28q-1 14-14 14T6 18z" fill="#F2A497" stroke="#3E3A39" stroke-width="2.5" stroke-linejoin="round"/><path d="M10 18q3-3 6 0t6 0 6 0" fill="none" stroke="#F6D27A" stroke-width="2.5" stroke-linecap="round"/><path d="M13 36h14" stroke="#3E3A39" stroke-width="2.5" stroke-linecap="round"/></svg>拉麵</a>
+        <a class="near-btn" data-q="レストラン" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%83%AC%E3%82%B9%E3%83%88%E3%83%A9%E3%83%B3" target="_blank" rel="noopener">
+          <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M11 5v9q0 5 4 5t4-5V5M15 5v30" fill="none" stroke="#3E3A39" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M27 35V5q-6 4-6 14 0 4 6 4" fill="#F6D27A" stroke="#3E3A39" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>餐廳</a>
+        <a class="near-btn" data-q="カフェ" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%82%AB%E3%83%95%E3%82%A7" target="_blank" rel="noopener">
+          <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M14 4q-3 3 0 6M20 4q-3 3 0 6" fill="none" stroke="#3E3A39" stroke-width="2" stroke-linecap="round"/><path d="M7 15h22v8q0 9-11 9T7 23z" fill="#A8D3E6" stroke="#3E3A39" stroke-width="2.5" stroke-linejoin="round"/><path d="M29 18h3q3 0 3 3.5T32 25h-3" fill="none" stroke="#3E3A39" stroke-width="2.5"/><path d="M5 35h26" stroke="#3E3A39" stroke-width="2.5" stroke-linecap="round"/></svg>咖啡廳</a>
+        <a class="near-btn" data-q="スイーツ" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%82%B9%E3%82%A4%E3%83%BC%E3%83%84" target="_blank" rel="noopener">
+          <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M5 22L33 13v18H5z" fill="#F6D27A" stroke="#3E3A39" stroke-width="2.5" stroke-linejoin="round"/><path d="M5 22L33 13v6L5 27z" fill="#FFFCF6" stroke="#3E3A39" stroke-width="2" stroke-linejoin="round"/><circle cx="26" cy="11" r="3.5" fill="#F2A497" stroke="#3E3A39" stroke-width="2"/></svg>甜點</a>
+        <a class="near-btn" data-q="コンビニ" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%82%B3%E3%83%B3%E3%83%93%E3%83%8B" target="_blank" rel="noopener">
+          <svg viewBox="0 0 40 40" aria-hidden="true"><rect x="7" y="16" width="26" height="18" fill="#FFFCF6" stroke="#3E3A39" stroke-width="2.5" stroke-linejoin="round"/><path d="M5 9h30v7H5z" fill="#B9DAA5" stroke="#3E3A39" stroke-width="2.5" stroke-linejoin="round"/><path d="M12 9v7M18 9v7M24 9v7M30 9v7" stroke="#3E3A39" stroke-width="1.6"/><rect x="16" y="22" width="8" height="12" fill="#A8D3E6" stroke="#3E3A39" stroke-width="2"/></svg>便利商店</a>
+        <a class="near-btn" data-q="ドラッグストア" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%83%89%E3%83%A9%E3%83%83%E3%82%B0%E3%82%B9%E3%83%88%E3%82%A2" target="_blank" rel="noopener">
+          <svg viewBox="0 0 40 40" aria-hidden="true"><g transform="rotate(-40 20 20)"><path d="M20 11h-6a9 9 0 0 0 0 18h6z" fill="#F2A497" stroke="#3E3A39" stroke-width="2.5" stroke-linejoin="round"/><path d="M20 11h6a9 9 0 0 1 0 18h-6z" fill="#FFFCF6" stroke="#3E3A39" stroke-width="2.5" stroke-linejoin="round"/></g></svg>藥妝店</a>
+        <a class="near-btn" data-q="授乳室" href="https://www.google.com/maps/search/?api=1&amp;query=%E6%8E%88%E4%B9%B3%E5%AE%A4" target="_blank" rel="noopener">
+          <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M17 4h6v5h-6z" fill="#F2A497" stroke="#3E3A39" stroke-width="2.2" stroke-linejoin="round"/><rect x="14" y="9" width="12" height="4" rx="1.5" fill="#F6D27A" stroke="#3E3A39" stroke-width="2.2"/><rect x="13" y="13" width="14" height="22" rx="5" fill="#FFFCF6" stroke="#3E3A39" stroke-width="2.5"/><path d="M13 24h14v6q0 5-5 5h-4q-5 0-5-5z" fill="#A8D3E6" stroke="#3E3A39" stroke-width="2.2"/><path d="M17 18h3M17 21h3" stroke="#3E3A39" stroke-width="1.6"/></svg>哺乳室</a>
+        <a class="near-btn" data-q="トイレ" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%83%88%E3%82%A4%E3%83%AC" target="_blank" rel="noopener">
+          <svg viewBox="0 0 40 40" aria-hidden="true"><rect x="5" y="5" width="30" height="30" rx="6" fill="#A8D3E6" stroke="#3E3A39" stroke-width="2.5"/><path d="M20 9v22" stroke="#3E3A39" stroke-width="2"/><circle cx="12.5" cy="12" r="2.4" fill="#3E3A39"/><path d="M10 16h5v8h-1v6h-3v-6h-1z" fill="#3E3A39"/><circle cx="27.5" cy="12" r="2.4" fill="#F2A497" stroke="#3E3A39" stroke-width="1.5"/><path d="M27.5 16l4 9h-3v5h-2v-5h-3z" fill="#F2A497" stroke="#3E3A39" stroke-width="1.5" stroke-linejoin="round"/></svg>廁所</a>
+        <a class="near-btn" data-q="駐車場" href="https://www.google.com/maps/search/?api=1&amp;query=%E9%A7%90%E8%BB%8A%E5%A0%B4" target="_blank" rel="noopener">
+          <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M5 26v-5l4-8h22l4 8v5z" fill="#F2A497" stroke="#3E3A39" stroke-width="2.5" stroke-linejoin="round"/><path d="M11 14l-2 6h22l-2-6z" fill="#A8D3E6" stroke="#3E3A39" stroke-width="2" stroke-linejoin="round"/><circle cx="11.5" cy="27" r="3.5" fill="#3E3A39"/><circle cx="28.5" cy="27" r="3.5" fill="#3E3A39"/><path d="M5 34h30" stroke="#3E3A39" stroke-width="2.5" stroke-linecap="round"/></svg>停車場</a>
+        <a class="near-btn" data-q="ガソリンスタンド" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%82%AC%E3%82%BD%E3%83%AA%E3%83%B3%E3%82%B9%E3%82%BF%E3%83%B3%E3%83%89" target="_blank" rel="noopener">
+          <svg viewBox="0 0 40 40" aria-hidden="true"><rect x="8" y="6" width="17" height="28" rx="3" fill="#F2A497" stroke="#3E3A39" stroke-width="2.5"/><rect x="11.5" y="10" width="10" height="8" rx="1.5" fill="#FFFCF6" stroke="#3E3A39" stroke-width="2"/><path d="M25 14h3q3 0 3 3v10q0 3 2 3t2-3V12l-4-4" fill="none" stroke="#3E3A39" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 34h23" stroke="#3E3A39" stroke-width="2.5" stroke-linecap="round"/></svg>加油站</a>
+      </div>
+      <p class="near-status" id="near-status" aria-live="polite">按一下會用 Google 地圖找你現在位置附近的店家（第一次會詢問是否允許定位）。</p>
     </div>
   </section>
 
@@ -1923,6 +1972,39 @@ async function loadFx(){
   renderCost();
 }
 renderPeople(); renderCost(); loadFx();
+
+/* ========== 找我附近的 ==========
+   位置只用來組 Google 地圖網址，不會存到任何地方（只在這個分頁記住 5 分鐘） */
+const nearStatus = document.getElementById('near-status');
+let nearPos = null;   // {lat, lng, t}
+const nearUrl = (q, p) => p
+  ? `https://www.google.com/maps/search/${encodeURIComponent(q)}/@${p.lat.toFixed(5)},${p.lng.toFixed(5)},16z`
+  : 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(q);
+document.getElementById('near-grid').addEventListener('click', e=>{
+  const a = e.target.closest('.near-btn'); if(!a || !navigator.geolocation) return;   // 不支援定位就用原本的連結
+  const q = a.dataset.q, name = a.textContent.trim();
+  if(nearPos && Date.now() - nearPos.t < 5 * 60e3) return void (a.href = nearUrl(q, nearPos));   // 讓連結照常開新分頁
+  e.preventDefault();
+  // 先開好新分頁（避免被擋），定位完成後再導過去
+  const w = window.open('', '_blank');
+  if(w){ try{ w.document.title = '定位中…'; w.document.body.innerHTML = '<p style="font:18px sans-serif;padding:24px">正在取得你的位置…</p>'; }catch(err){} }
+  a.classList.add('busy');
+  nearStatus.textContent = `正在取得你的位置，準備找附近的${name}…`;
+  const go = (url, msg) => {
+    a.classList.remove('busy');
+    nearStatus.textContent = msg;
+    if(w && !w.closed){ try{ w.opener = null; }catch(err){} w.location.href = url; }
+    else location.href = url;
+  };
+  navigator.geolocation.getCurrentPosition(
+    pos => {
+      nearPos = {lat: pos.coords.latitude, lng: pos.coords.longitude, t: Date.now()};
+      go(nearUrl(q, nearPos), `已用你現在的位置在 Google 地圖找「${name}」。`);
+    },
+    () => go(nearUrl(q, null), `沒辦法取得位置（可能沒有允許定位），改用 Google 地圖一般搜尋「${name}」。`),
+    {enableHighAccuracy: false, timeout: 10000, maximumAge: 5 * 60e3}
+  );
+});
 
 /* ========== 選單高亮 ========== */
 const links = [...document.querySelectorAll('.nav a.link')];
