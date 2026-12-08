@@ -452,7 +452,7 @@ footer svg{width:120px;height:auto;display:block;margin:0 auto 6px}
   <section id="days">
     <h2 class="sec-title"><span class="dot" style="background:#F6D27A"><svg><use href="#i-car"/></svg></span>每日行程</h2>
     <div class="day-tabs" role="tablist" aria-label="選擇日期" id="tabs"></div>
-    <div class="ed-bar">
+    <div class="ed-bar" id="ed-bar" style="display:none">
       <button type="button" class="pill" id="edit-toggle" aria-pressed="false">✎ 編輯行程</button>
       <span class="ed-status" id="ed-status" aria-live="polite"></span>
       <button type="button" class="pill primary" id="ed-remote" hidden>↻ 有人更新了這一天，點我載入</button>
@@ -621,9 +621,8 @@ function hashStr(s){let h=5381;for(let i=0;i<s.length;i++)h=((h<<5)+h+s.charCode
 const clone = o => JSON.parse(JSON.stringify(o));
 // 原始資料變了（例如下載的新版網頁）就用新的 key，不會被舊的修改蓋掉
 const DATA_KEY = 'okinawa2027-days-' + hashStr(JSON.stringify(DEFAULT_DAYS));
-let DAYS = null;
-try{ DAYS = JSON.parse(localStorage.getItem(DATA_KEY)); }catch(e){}
-if(!Array.isArray(DAYS) || DAYS.length !== DEFAULT_DAYS.length) DAYS = clone(DEFAULT_DAYS);
+// 一律先顯示檔案裡的行程；在 claude.ai 上連到共用資料庫後才開放編輯
+let DAYS = clone(DEFAULT_DAYS);
 
 const ICONS = {
   plane:`<svg viewBox="0 0 100 100"><rect width="100" height="100" fill="#E2F1F7"/>
@@ -797,6 +796,7 @@ edRemote.addEventListener('click', ()=>{ takeRemote(); showDay(current, true); }
   const t = setTimeout(()=>{ if(syncState === 'loading') setSync('local'); }, 10000);
   try{ db = await window.claude.use('db'); }catch(e){ db = null; }
   if(!db){ clearTimeout(t); setSync('local'); return; }
+  document.getElementById('ed-bar').style.display = '';
   updateStatus();
   db.collection('days').onSnapshot(snap=>{
     clearTimeout(t);
@@ -809,7 +809,11 @@ edRemote.addEventListener('click', ()=>{ takeRemote(); showDay(current, true); }
     });
     applyRemote(next);
     if(!busy() && (syncState === 'loading' || syncState === 'local')) setSync('synced');
-  }, ()=>{ clearTimeout(t); db = null; setSync('local'); });
+  }, ()=>{
+    clearTimeout(t); db = null; setSync('local');
+    if(editing) editBtn.click();
+    document.getElementById('ed-bar').style.display = 'none';
+  });
 })();
 
 function renderEdit(i){
