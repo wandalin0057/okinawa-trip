@@ -337,7 +337,6 @@ footer svg{width:120px;height:auto;display:block;margin:0 auto 6px}
 .map-filter .dot{width:16px;height:16px;border:2px solid var(--ink);border-radius:50%}
 .map-wrap{border:var(--line);border-radius:var(--r-lg);overflow:hidden;background:var(--water);position:relative;z-index:0}
 #leaflet.leaflet-container{background:var(--water)}
-#leaflet .leaflet-tile-pane{filter:url(#map-tint)}
 .area-label{
   font-size:14px;line-height:1;white-space:nowrap;color:var(--ink);text-align:center;
   text-shadow:-2px 0 var(--paper),2px 0 var(--paper),0 -2px var(--paper),0 2px var(--paper),-1px -1px var(--paper),1px 1px var(--paper),-1px 1px var(--paper),1px -1px var(--paper);
@@ -460,14 +459,6 @@ footer svg{width:120px;height:auto;display:block;margin:0 auto 6px}
     <symbol id="i-bike" viewBox="0 0 24 24"><circle cx="6" cy="16" r="4" fill="none" stroke="#3E3A39" stroke-width="2"/><circle cx="18" cy="16" r="4" fill="none" stroke="#3E3A39" stroke-width="2"/><path d="M6 16l4-7h6l2 7M10 9l3 7h-2M15 6h3" fill="none" stroke="#3E3A39" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
     <symbol id="i-train" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="14" rx="4" fill="#FFFCF6" stroke="#3E3A39" stroke-width="2"/><rect x="8" y="6" width="8" height="5" rx="1" fill="#A8D3E6" stroke="#3E3A39" stroke-width="1.5"/><path d="M8 21l2-4M16 21l-2-4" stroke="#3E3A39" stroke-width="2" stroke-linecap="round"/></symbol>
     <!-- 景點地圖底圖上色：灰階的海→水色、陸地→淡若竹綠、道路→和紙白 -->
-    <filter id="map-tint" color-interpolation-filters="sRGB">
-      <feColorMatrix type="saturate" values="0"/>
-      <feComponentTransfer>
-        <feFuncR type="table" tableValues=".659 .659 .659 .659 .659 .659 .659 .659 .659 .659 .659 .659 .659 .659 .659 .659 .659 .659 .902 .902 1"/>
-        <feFuncG type="table" tableValues=".827 .827 .827 .827 .827 .827 .827 .827 .827 .827 .827 .827 .827 .827 .827 .827 .827 .827 .949 .949 .988"/>
-        <feFuncB type="table" tableValues=".902 .902 .902 .902 .902 .902 .902 .902 .902 .902 .902 .902 .902 .902 .902 .902 .902 .902 .871 .871 .965"/>
-      </feComponentTransfer>
-    </filter>
     <symbol id="i-check" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6" fill="none" stroke="#3E3A39" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   </defs>
 </svg>
@@ -1742,14 +1733,56 @@ renderMapFilter();
 function buildMap(){
   const L = window.L;
   const still = reduceMotion.matches;
+  // 灰階 → 網站配色的對照表（和原本 #map-tint 濾鏡同一組數值）
+  const TAB = [
+    [.659,.659,.659,.659,.659,.659,.659,.659,.659,.659,.659,.659,.659,.659,.659,.659,.659,.659,.902,.902,1],
+    [.827,.827,.827,.827,.827,.827,.827,.827,.827,.827,.827,.827,.827,.827,.827,.827,.827,.827,.949,.949,.988],
+    [.902,.902,.902,.902,.902,.902,.902,.902,.902,.902,.902,.902,.902,.902,.902,.902,.902,.902,.871,.871,.965]
+  ];
+  const LUT = TAB.map(t=>{
+    const out = new Uint8ClampedArray(256), n = t.length - 1;
+    for(let v=0; v<256; v++){
+      const x = v / 255 * n, k = Math.min(n - 1, Math.floor(x)), f = x - k;
+      out[v] = Math.round((t[k] + (t[k+1] - t[k]) * f) * 255);
+    }
+    return out;
+  });
+  const TILE_URL = 'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}';
+  const TintTiles = L.GridLayer.extend({
+    createTile(coords, done){
+      const size = this.getTileSize();
+      const c = document.createElement('canvas');
+      c.width = size.x; c.height = size.y;
+      const img = new Image();
+      img.crossOrigin = 'anonymous';
+      img.onload = ()=>{
+        const ctx = c.getContext('2d', {willReadFrequently: true});
+        ctx.drawImage(img, 0, 0, size.x, size.y);
+        try{
+          const d = ctx.getImageData(0, 0, size.x, size.y), p = d.data;
+          for(let i=0; i<p.length; i+=4){
+            const g = Math.round(.2126 * p[i] + .7152 * p[i+1] + .0722 * p[i+2]);
+            p[i] = LUT[0][g]; p[i+1] = LUT[1][g]; p[i+2] = LUT[2][g];
+          }
+          ctx.putImageData(d, 0, 0);
+        }catch(err){}   // 萬一不能讀像素，就顯示原本的灰色底圖
+        done(null, c);
+      };
+      img.onerror = ()=> done(new Error('tile'), c);
+      img.src = L.Util.template(TILE_URL, coords);
+      return c;
+    }
+  });
+
   lmap = L.map(mapBox, {
     scrollWheelZoom: true, wheelPxPerZoomLevel: 100, zoomAnimation: !still, fadeAnimation: !still, markerZoomAnimation: !still,
     attributionControl: true
   });
   lmap.attributionControl.setPrefix(false);
   mapBox.querySelector('.map-msg')?.remove();
-  // Esri 淺灰底圖（免金鑰），再用 #map-tint 濾鏡換成網站配色
-  L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}', {
+  // Esri 淺灰底圖（免金鑰），在 canvas 上逐點換成網站配色
+  // （原本用 SVG 濾鏡，但 iPhone 的 Safari／LINE 不支援，會變黑白）
+  new TintTiles({
     maxNativeZoom: 16, maxZoom: 18,
     attribution: '&copy; Esri, HERE, Garmin, <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>'
   }).addTo(lmap);
