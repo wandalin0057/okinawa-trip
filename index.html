@@ -301,28 +301,23 @@ footer svg{width:120px;height:auto;display:block;margin:0 auto 6px}
 .d1{background:var(--coral)} .d2{background:var(--water)} .d3{background:var(--green)} .d4{background:var(--yellow)} .d5{background:var(--paper)}
 
 /* ---------- 景點介紹 ---------- */
-.maplink.intro{padding-left:12px;background:var(--yellow-l)}
-.maplink.intro:hover{background:var(--yellow)}
-.spots{display:grid;gap:16px}
-@media (min-width:640px){ .spots{grid-template-columns:1fr 1fr} }
-@media (min-width:1000px){ .spots{grid-template-columns:1fr 1fr 1fr} }
-.spot{background:var(--paper);border:var(--line);border-radius:var(--r-lg);overflow:hidden;display:flex;flex-direction:column;scroll-margin-top:calc(var(--nav-h) + 16px)}
-.spot .art{border-bottom:var(--line);aspect-ratio:2 / 1;position:relative}
-.spot .art svg{display:block;width:100%;height:100%}
-.spot .day-chip{position:absolute;left:10px;top:10px;font-size:13px;line-height:1;padding:5px 10px;border:2px solid var(--ink);border-radius:999px}
-.spot .body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
-.spot h3{font-size:21px;line-height:1.35}
-.spot h3 small{font-size:inherit;color:#8A6F2E}
-.spot .jp{font-size:14px;color:#6B6563;margin-top:-4px}
-.spot .desc{font-size:16px}
-.spot ul{list-style:none;display:flex;flex-direction:column;gap:6px;font-size:15px}
-.spot li{position:relative;padding-left:18px}
-.spot li::before{content:"";position:absolute;left:2px;top:.6em;width:8px;height:8px;border-radius:50%;background:var(--ink)}
-.spot li b{font-weight:normal;color:#6B6563}
-.spot .maplink{align-self:flex-start;margin-top:auto;padding-left:12px}
-.spot.flash{animation:flash 1.4s ease-out}
-@keyframes flash{0%,40%{box-shadow:0 0 0 6px var(--yellow)}100%{box-shadow:0 0 0 0 transparent}}
-.spot-note{font-size:14px;color:#6B6563;margin-top:12px}
+.maplink.intro{padding-left:12px;background:var(--yellow-l);cursor:pointer}
+.maplink.intro:hover,.maplink.intro[aria-expanded="true"]{background:var(--yellow)}
+.maplink .arr{font-size:12px}
+.tl-card .spot{margin-top:10px;background:var(--paper);border:2.5px solid var(--ink);border-radius:var(--r-md);overflow:hidden}
+.tl-card .spot[hidden]{display:none}
+.tl-card .spot .art{border-bottom:2.5px solid var(--ink);aspect-ratio:12 / 5}
+.tl-card .spot .art svg{display:block;width:100%;height:100%}
+.tl-card .spot .body{padding:12px 14px 14px;display:flex;flex-direction:column;gap:6px}
+.tl-card .spot h5{font-size:18px;font-weight:400;line-height:1.4}
+.tl-card .spot h5 small{font-size:inherit;color:#8A6F2E}
+.tl-card .spot .jp{font-size:13px;color:#6B6563;margin-top:-4px}
+.tl-card .spot ul{list-style:none;display:flex;flex-direction:column;gap:5px;font-size:14px}
+.tl-card .spot li{position:relative;padding-left:16px}
+.tl-card .spot li::before{content:"";position:absolute;left:2px;top:.6em;width:7px;height:7px;border-radius:50%;background:var(--ink)}
+.tl-card .spot li b{font-weight:normal;color:#6B6563}
+.tl-card .spot.pop{animation:bounceIn .45s cubic-bezier(.34,1.56,.64,1) both}
+.tl-card .spot-note{font-size:12px;color:#6B6563}
 
 /* ---------- 景點地圖 ---------- */
 .map-filter{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
@@ -452,7 +447,6 @@ footer svg{width:120px;height:auto;display:block;margin:0 auto 6px}
     <li><a class="link" href="#flights">航班</a></li>
     <li><a class="link" href="#weather">天氣</a></li>
     <li><a class="link" href="#days">行程</a></li>
-    <li><a class="link" href="#spots">景點</a></li>
     <li><a class="link" href="#map">地圖</a></li>
     <li><a class="link" href="#cost">費用</a></li>
     <li><a class="link" href="#todo">待辦</a></li>
@@ -644,14 +638,6 @@ footer svg{width:120px;height:auto;display:block;margin:0 auto 6px}
       </div>
     </div>
     <div id="day-panel" role="tabpanel" aria-live="polite"></div>
-  </section>
-
-  <!-- ========== 景點介紹 ========== -->
-  <section id="spots">
-    <h2 class="sec-title"><span class="dot" style="background:#F2A497"><svg viewBox="0 0 24 24"><path d="M4 5h7a2 2 0 0 1 1 1v14a3 3 0 0 0-2-1H4zM20 5h-7a2 2 0 0 0-1 1v14a3 3 0 0 1 2-1h6z" fill="#FFFCF6" stroke="#3E3A39" stroke-width="2" stroke-linejoin="round"/></svg></span>景點介紹</h2>
-    <div class="map-filter" id="spot-filter" role="group" aria-label="選擇要看哪一天的景點"></div>
-    <div class="spots" id="spot-list"></div>
-    <p class="spot-note">營業時間與價格以 2026 年 12 月查到的資料為準，出發前一週再確認一次比較保險。</p>
   </section>
 
   <!-- ========== 景點地圖 ========== -->
@@ -1153,7 +1139,8 @@ function showDay(i, animate){
             <p>${esc(it.p)}</p>
             ${it.tips&&it.tips.length?`<ul class="tips">${it.tips.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}
             <div class="tags">${(it.tags||[]).filter(([k2,l])=>l.trim()||TAG_ICON[k2]).map(([k2,l])=>`<span class="tag ${k2}">${TAG_ICON[k2]?`<svg aria-hidden="true"><use href="#${TAG_ICON[k2]}"/></svg>`:''}${esc(l)}</span>`).join('')}${costTags(i,k)}</div>
-            ${it.places&&it.places.length?`<div class="maplinks">${it.places.map((p,j)=>`<a class="maplink" href="${gmap(p.q)}" target="_blank" rel="noopener" aria-label="在 Google 地圖開啟 ${esc(p.n)}">${nums[k][j]?`<span class="pin-s d${i+1}" aria-hidden="true">${nums[k][j]}</span>`:''}${esc(p.n)}<span class="ext" aria-hidden="true">Google 地圖 ↗</span></a>${SPOT_BY_Q[p.q]?`<a class="maplink intro" href="#spot-${SPOT_BY_Q[p.q].id}" data-spot="${SPOT_BY_Q[p.q].id}">看介紹 →</a>`:''}`).join('')}</div>`:''}
+            ${it.places&&it.places.length?`<div class="maplinks">${it.places.map((p,j)=>`<a class="maplink" href="${gmap(p.q)}" target="_blank" rel="noopener" aria-label="在 Google 地圖開啟 ${esc(p.n)}">${nums[k][j]?`<span class="pin-s d${i+1}" aria-hidden="true">${nums[k][j]}</span>`:''}${esc(p.n)}<span class="ext" aria-hidden="true">Google 地圖 ↗</span></a>${SPOT_BY_Q[p.q]?`<button type="button" class="maplink intro" data-spot aria-expanded="false" aria-controls="sp-${i}-${k}-${j}">${it.places.filter(x=>SPOT_BY_Q[x.q]).length>1?esc(p.n)+' 介紹':'景點介紹'} <span class="arr" aria-hidden="true">▾</span></button>`:''}`).join('')}</div>
+            ${it.places.map((p,j)=>SPOT_BY_Q[p.q]?spotCard(SPOT_BY_Q[p.q], `sp-${i}-${k}-${j}`):'').join('')}`:''}
           </div>
         </li>`).join('')}
     </ol>
@@ -1604,46 +1591,27 @@ document.getElementById('wx-days').addEventListener('click', e=>{
 loadWeather();
 
 /* ========== 景點介紹 ========== */
-const spotFilter = document.getElementById('spot-filter');
-const spotList = document.getElementById('spot-list');
-let spotDay = -1;
-const dayLabel = i => `Day ${i+1}・${TRIP_DATES[i].slice(5).replace('-','/').replace(/^0/,'')}`;
-function renderSpots(animate){
-  const days = [...new Set(SPOTS.map(s=>s.day))];
-  const btn = (d, label, dot) => `<button type="button" data-spotday="${d}" aria-pressed="${spotDay===d}">${dot}${label}</button>`;
-  spotFilter.innerHTML = btn(-1, '全部', '') + days.map(i=>btn(i, dayLabel(i), `<span class="dot d${i+1}" aria-hidden="true"></span>`)).join('');
-  spotList.innerHTML = SPOTS.filter(s=>spotDay===-1 || s.day===spotDay).map(s=>`
-    <article class="spot" id="spot-${s.id}">
-      <div class="art" style="background:${s.bg}" aria-hidden="true">
-        <svg viewBox="0 0 200 100" preserveAspectRatio="xMidYMid slice">${SPOT_ART[s.id]}</svg>
-        <span class="day-chip d${s.day+1}">${dayLabel(s.day)}</span>
-      </div>
+// 每日行程卡片裡的景點介紹：點「景點介紹」就在卡片內展開
+function spotCard(s, id){
+  return `<div class="spot" id="${id}" hidden>
+      <div class="art" style="background:${s.bg}" aria-hidden="true"><svg viewBox="0 0 200 100" preserveAspectRatio="xMidYMid slice">${SPOT_ART[s.id]}</svg></div>
       <div class="body">
-        <h3>${esc(s.title)} <small>・ ${esc(s.hint)}</small></h3>
+        <h5>${esc(s.title)} <small>・ ${esc(s.hint)}</small></h5>
         <p class="jp" lang="ja">${esc(s.jp)}</p>
         <p class="desc">${esc(s.desc)}</p>
         <ul>${s.info.map(([k,v])=>`<li><b>${esc(k)}：</b>${esc(v)}</li>`).join('')}</ul>
-        <a class="maplink" href="${gmap(s.q)}" target="_blank" rel="noopener" aria-label="在 Google 地圖開啟 ${esc(s.title)}">${esc(s.title)}<span class="ext" aria-hidden="true">Google 地圖 ↗</span></a>
+        <p class="spot-note">資料為 2026 年 12 月查詢，出發前一週再確認一次。</p>
       </div>
-    </article>`).join('');
-  if(animate && !reduceMotion.matches){
-    spotList.classList.remove('bounce-in'); void spotList.offsetWidth; spotList.classList.add('bounce-in');
-  }
+    </div>`;
 }
-renderSpots(false);
-spotFilter.addEventListener('click', e=>{
-  const b = e.target.closest('[data-spotday]'); if(!b) return;
-  spotDay = +b.dataset.spotday; renderSpots(true);
-});
-// 行程卡片上的「看介紹」：切到那一天並捲到卡片
 document.addEventListener('click', e=>{
-  const a = e.target.closest('a[data-spot]'); if(!a) return;
-  const s = SPOTS.find(x=>x.id===a.dataset.spot); if(!s) return;
-  e.preventDefault();
-  if(spotDay !== -1 && spotDay !== s.day){ spotDay = s.day; renderSpots(false); }
-  const card = document.getElementById('spot-' + s.id);
-  card.scrollIntoView({behavior: reduceMotion.matches ? 'auto' : 'smooth', block:'start'});
-  card.classList.remove('flash'); void card.offsetWidth; card.classList.add('flash');
+  const b = e.target.closest('button[data-spot]'); if(!b) return;
+  const card = document.getElementById(b.getAttribute('aria-controls')); if(!card) return;
+  const open = card.hidden;
+  card.hidden = !open;
+  b.setAttribute('aria-expanded', open);
+  b.querySelector('.arr').textContent = open ? '▴' : '▾';
+  if(open && !reduceMotion.matches){ card.classList.remove('pop'); void card.offsetWidth; card.classList.add('pop'); }
 });
 
 /* ========== 景點地圖（Leaflet ＋ OpenStreetMap，免金鑰） ========== */
