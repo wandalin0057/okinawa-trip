@@ -120,6 +120,12 @@ section{padding:28px 16px 8px}
 }
 .tl-item.must::before{background:var(--coral)}
 .tl-card{border:var(--line);border-radius:var(--r-md);padding:12px 14px;background:var(--paper)}
+.tl-drive{position:relative;margin:-4px 0 12px}
+.tl-drive::before{content:"";position:absolute;left:-30px;top:50%;width:24px;height:24px;margin-top:-12px;border:2px solid var(--ink);border-radius:50%;background:var(--water) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 15v-3l2-5h12l2 5v3z' fill='%23FFFCF6' stroke='%233E3A39' stroke-width='2' stroke-linejoin='round'/%3E%3Ccircle cx='7.5' cy='16' r='2.2' fill='%233E3A39'/%3E%3Ccircle cx='16.5' cy='16' r='2.2' fill='%233E3A39'/%3E%3C/svg%3E") center / 16px no-repeat}
+.tl-drive .dv{display:inline-flex;flex-wrap:wrap;align-items:baseline;gap:2px 6px;padding:5px 12px;border:2px dashed var(--ink);border-radius:var(--r-sm);background:var(--water-l);font-size:14px;line-height:1.4}
+.tl-drive b{font-weight:400;font-size:16px}
+.tl-drive small{flex-basis:100%;font-size:12px;color:#6B6563}
+.day-drive{display:inline-block;margin-top:6px;font-size:14px;padding:2px 10px;border:2px solid var(--ink);border-radius:999px;background:var(--water-l)}
 .tl-item.must .tl-card{background:var(--coral-l)}
 .tl-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .tl-time{font-size:14px;border:2px solid var(--ink);border-radius:999px;padding:0 10px;background:var(--paper);font-variant-numeric:tabular-nums}
@@ -948,6 +954,38 @@ function costTags(day, item){
   }).join('');
 }
 
+/* ========== 開車時間 ==========
+   key 為「第幾天-第幾項」，表示「開到這一項」的車程。
+   以 OpenStreetMap 道路資料（OSRM）算距離與時間，再依沖繩一般路況放寬、取整到 5 分鐘。 */
+const DRIVES = {
+  '0-1': {from:'機場租車點', m:15, km:5},
+  '0-2': {from:'瀨長島', m:60, km:52, note:'可走沖繩自動車道（收費），下午往北車多'},
+  '1-0': {from:'恩納飯店', m:70, km:45, note:'經名護往本部半島'},
+  '1-1': {from:'水族館', m:5, km:1.3, note:'兒童樂園在海洋博公園內，走路就到；去備瀨福木林道開車約 5 分'},
+  '1-2': {from:'備瀨', m:70, km:44},
+  '2-0': {from:'恩納飯店', m:40, km:25},
+  '2-1': {from:'Neo Park', m:10, km:5},
+  '2-2': {from:'名護（大家）', m:70, km:56, note:'建議走沖繩自動車道（收費）南下'},
+  '2-3': {from:'美國村', m:40, km:16, note:'傍晚 58 號國道往那霸容易塞車'},
+  '3-0': {from:'那霸飯店', m:10, km:2},
+  '3-1': {from:'波上宮', m:10, km:3},
+  '3-3': {from:'奧武山公園', m:20, km:9},
+  '3-4': {from:'PARCO CITY', m:20, km:7},
+  '4-1': {from:'那霸飯店', m:20, km:6, note:'還車點在機場周邊／豐見城，平日早上車多，抓 15–25 分'}
+};
+const fmtMin = m => m >= 60 ? `${Math.floor(m/60)} 小時${m%60 ? ' ' + m%60 + ' 分' : ''}` : `${m} 分`;
+function driveRow(day, item){
+  const d = DRIVES[day + '-' + item];
+  if(!d) return '';
+  return `<li class="tl-drive"><span class="dv">從${esc(d.from)}開車 <b>約 ${fmtMin(d.m)}</b>・${d.km} km${d.note ? `<small>${esc(d.note)}</small>` : ''}</span></li>`;
+}
+function driveTotal(day){
+  const ds = Object.entries(DRIVES).filter(([k])=>+k.split('-')[0] === day).map(([,d])=>d);
+  if(!ds.length) return '';
+  const m = ds.reduce((s,d)=>s+d.m, 0), km = Math.round(ds.reduce((s,d)=>s+d.km, 0));
+  return `<p class="day-drive">今天開車合計約 ${fmtMin(m)}・${km} km</p>`;
+}
+
 /* ========== 景點介紹資料 ==========
    q 對應行程裡地點的 q（Google 搜尋字），行程卡片會自動出現「看介紹」 */
 const SK = 'stroke="#3E3A39" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"';
@@ -1203,10 +1241,10 @@ function showDay(i, animate){
   else panel.innerHTML = `
     <div class="day-head">
       <div class="icon" aria-hidden="true">${ICONS[day.icon]}</div>
-      <div><h3>Day ${i+1}｜${esc(day.title)}</h3><p class="tagline">${esc(day.tagline)}</p><p class="day-wx" data-wx></p></div>
+      <div><h3>Day ${i+1}｜${esc(day.title)}</h3><p class="tagline">${esc(day.tagline)}</p><p class="day-wx" data-wx></p>${driveTotal(i)}</div>
     </div>
     <ol class="timeline">
-      ${day.items.map((it,k)=>`
+      ${day.items.map((it,k)=>`${driveRow(i,k)}
         <li class="tl-item${it.must?' must':''}" style="--i:${k}">
           <div class="tl-card">
             <div class="tl-top"><span class="tl-time">${esc(it.t)}</span>${it.must?'<span class="must-badge">★ 必去</span>':''}</div>
