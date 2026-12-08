@@ -736,7 +736,7 @@ footer svg{width:120px;height:auto;display:block;margin:0 auto 6px}
 
     <div class="wx-note cost-note">
       <p id="fx-note"></p>
-      <p>價格來源：<a href="https://churaumi.okinawa/guide/info/" target="_blank" rel="noopener">美麗海水族館官網</a>、<a href="https://iko-yo.net/facilities/2215/tickets/2255" target="_blank" rel="noopener">Neo Park 售票頁（2026/9/28 起）</a>、<a href="https://www.his-j.com/okinawa/op/rentalcar/detail/?opid=5632" target="_blank" rel="noopener">日產租車 8 人座牌價</a>，油價為沖繩縣 2026 年 10 月平均（約 ¥179/L）。</p>
+      <p>價格來源：<a href="https://churaumi.okinawa/guide/info/" target="_blank" rel="noopener">美麗海水族館官網</a>、<a href="https://iko-yo.net/facilities/2215/tickets/2255" target="_blank" rel="noopener">Neo Park 售票頁（2026/9/28 起）</a>、<a href="https://www.his-j.com/okinawa/op/rentalcar/detail/?opid=5632" target="_blank" rel="noopener">日產租車 8 人座牌價</a>，油價為沖繩縣 2026 年 10 月平均（約 ¥179/L），過路費參考 <a href="https://www.navitime.co.jp/highway/route/searchlist?depIcId=96110&amp;arvIcId=96010&amp;depIcType=ic&amp;arvIcType=ic" target="_blank" rel="noopener">NAVITIME 沖繩自動車道料金</a>。租車時記得加租 ETC 卡，過路費比付現便宜約 3 成。</p>
     </div>
   </section>
 
@@ -907,6 +907,7 @@ const COSTS = [
   {day:-1, cat:'car',  per:'car',   amt:12000, src:'est', name:'免責補償＋兒童安全座椅', basis:'每台估計，依租車公司方案而定'},
   {day:-1, cat:'fuel', per:'car',   amt:5000,  src:'est', name:'油錢', basis:'每台約 300 km、油耗約 11 km/L、油價約 ¥179/L'},
   {day:-1, cat:'fuel', per:'group', amt:7000,  src:'est', name:'停車費', basis:'景點多半免費停車；主要是那霸飯店 2 晚'},
+  {day:-1, cat:'fuel', per:'car',   amt:2200,  src:'est', name:'高速公路過路費（沖繩自動車道）', basis:'每台估計：Day 1 那霸→屋嘉、Day 3 許田→沖繩南，加上 Day 2 部分路段（ETC 價；參考全線那霸–許田 ETC ¥1,040、現金 ¥1,610）'},
   {day:-1, cat:'hotel',  per:'todo', name:'中部海濱飯店 2 晚（3/13–3/15）'},
   {day:-1, cat:'hotel',  per:'todo', name:'那霸市區飯店 2 晚（3/15–3/17）'},
   {day:0, item:0, cat:'meal',   per:'person', p:[500,300,0],     src:'est', name:'機場便利商店飯糰／麵包'},
@@ -926,7 +927,7 @@ const COSTS = [
   {day:3, item:4, cat:'meal',   per:'person', p:[3500,1200,0],  src:'est', name:'晚餐：國際通周邊'},
   {day:4, item:3, cat:'meal',   per:'person', p:[1200,600,0],    src:'est', name:'機場便當／飯糰'}
 ];
-const COST_CAT = {ticket:'門票', meal:'餐費', car:'租車', fuel:'油錢・停車', hotel:'住宿'};
+const COST_CAT = {ticket:'門票', meal:'餐費', car:'租車', fuel:'交通雜費', hotel:'住宿'};
 
 // 自己修改過的價格（以項目名稱為 key，只存在這台裝置）
 const COST_EDIT_KEY = 'okinawa2027-cost-edit';
@@ -1905,7 +1906,7 @@ function renderCost(){
   document.getElementById('cost-yen').textContent = `${yen(total)}・1 日圓 ≈ ${fx.rate.toFixed(4)} 台幣`;
   const adults = people[0];
   document.getElementById('cost-per').innerHTML = adults
-    ? `每位大人約 <b>${ntd(adultOwn + shared / adults)}</b><br><small>自己的門票＋餐費 ${ntd(adultOwn)}，加上平分租車、油錢、停車 ${ntd(shared / adults)}（小孩不分攤）</small>`
+    ? `每位大人約 <b>${ntd(adultOwn + shared / adults)}</b><br><small>自己的門票＋餐費 ${ntd(adultOwn)}，加上平分租車、油錢、停車、過路費 ${ntd(shared / adults)}（小孩不分攤）</small>`
     : '請先設定大人人數';
 
   const cats = Object.keys(COST_CAT);
