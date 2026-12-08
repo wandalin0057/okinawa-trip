@@ -335,6 +335,51 @@ footer svg{width:120px;height:auto;display:block;margin:0 auto 6px}
 .map-note{margin-top:10px;font-size:14px}
 @media (min-width:640px){ #leaflet{height:520px} }
 
+/* ---------- 費用估算 ---------- */
+.tag.yen{background:var(--yellow-l);padding-left:4px}
+.tag.yen b{width:16px;height:16px;border:2px solid var(--ink);border-radius:50%;display:grid;place-items:center;font-size:10px;font-weight:400;background:var(--paper)}
+.cost-h{font-size:16px;margin-bottom:8px}
+.cost-h small{font-size:13px}
+.ppl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.ppl-item{border:2px solid var(--ink);border-radius:var(--r-md);padding:8px 6px;text-align:center;background:var(--paper)}
+.ppl-item .n{display:block;font-size:15px}
+.ppl-item .s{display:block;font-size:12px;min-height:1.2em}
+.ppl-ctl{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:4px}
+.ppl-ctl button{width:40px;height:40px;border:2px solid var(--ink);border-radius:50%;background:var(--yellow);font-size:22px;line-height:1;transition:transform .15s}
+.ppl-ctl button:active{transform:scale(.9)}
+.ppl-ctl button:disabled{opacity:.35}
+.ppl-ctl output{min-width:2ch;font-size:26px;font-variant-numeric:tabular-nums}
+.ppl-sum{margin-top:8px;font-size:14px}
+.cost-total{margin-top:14px;background:var(--yellow-l)}
+.cost-big{font-size:clamp(32px,9vw,44px);line-height:1.1;font-variant-numeric:tabular-nums}
+.cost-sub{font-size:14px;margin-top:2px}
+.cost-per{margin-top:10px;padding-top:10px;border-top:2px dotted var(--ink);font-size:15px}
+.cost-per b{font-weight:400;font-size:20px;background:var(--paper);border:2px solid var(--ink);border-radius:999px;padding:0 10px;white-space:nowrap}
+.cost-bars{margin-top:14px;display:grid;gap:8px}
+.cbar{display:grid;grid-template-columns:84px minmax(0,1fr) auto;align-items:center;gap:8px;font-size:14px}
+.cbar .track{height:18px;border:2px solid var(--ink);border-radius:999px;overflow:hidden;background:var(--paper)}
+.cbar .track i{display:block;height:100%;border-right:2px solid var(--ink);transition:width .5s cubic-bezier(.34,1.56,.64,1)}
+.cbar .v{white-space:nowrap;font-variant-numeric:tabular-nums}
+.cbar.todo .track{border-style:dashed}
+.cgroup{border:var(--line);border-radius:var(--r-md);padding:4px 14px;margin-top:10px;background:var(--paper)}
+.cgroup summary{display:flex;justify-content:space-between;align-items:center;gap:8px;cursor:pointer;list-style:none;padding:8px 0;font-size:16px}
+.cgroup summary::-webkit-details-marker{display:none}
+.cgroup summary::before{content:"▸";margin-right:2px;transition:transform .2s}
+.cgroup[open] summary::before{transform:rotate(90deg)}
+.cgroup summary .t{flex:1}
+.cgroup summary .v{font-size:14px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.cgroup summary:focus-visible{outline:3px dashed var(--coral);outline-offset:2px}
+.crow{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-top:2px dotted var(--ink)}
+.crow .nm{min-width:0;font-size:15px}
+.crow small{display:block;font-size:13px}
+.crow .amt{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;font-size:15px}
+.crow .amt small{font-size:12px}
+.crow.todo .amt{font-size:14px}
+.src{display:inline-block;font-size:12px;border:2px solid var(--ink);border-radius:999px;padding:0 6px;margin:0 2px;vertical-align:1px;line-height:1.4}
+.src.official{background:var(--green)} .src.listing{background:var(--water)} .src.est{background:var(--paper);border-style:dashed}
+.cost-note{margin-top:14px}
+@media (min-width:640px){ .ppl{grid-template-columns:repeat(4,minmax(0,1fr))} }
+
 /* ---------- 確認視窗 ---------- */
 .modal{position:fixed;inset:0;z-index:100;background:rgba(62,58,57,.35);display:grid;place-items:center;padding:20px}
 .modal[hidden]{display:none}
@@ -384,6 +429,7 @@ footer svg{width:120px;height:auto;display:block;margin:0 auto 6px}
     <li><a class="link" href="#weather">天氣</a></li>
     <li><a class="link" href="#days">行程</a></li>
     <li><a class="link" href="#map">地圖</a></li>
+    <li><a class="link" href="#cost">費用</a></li>
     <li><a class="link" href="#todo">待辦</a></li>
     <li><a class="link" href="#stay">住宿</a></li>
   </ul>
@@ -583,6 +629,34 @@ footer svg{width:120px;height:auto;display:block;margin:0 auto 6px}
     <p class="map-note">位置為大致標示，號碼和每日行程卡片上的一樣。電腦可用滑鼠滾輪縮放，手機用兩指縮放。點標記可以開啟 Google 地圖導航；虛線框的標記是飯店區域（飯店尚未確定）。</p>
   </section>
 
+  <!-- ========== 費用估算 ========== -->
+  <section id="cost">
+    <h2 class="sec-title"><span class="dot" style="background:#F6D27A"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="#FFFCF6" stroke="#3E3A39" stroke-width="2"/><path d="M8 7l4 5 4-5M12 12v6M9 13h6M9 16h6" fill="none" stroke="#3E3A39" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>費用估算</h2>
+
+    <div class="card cost-people">
+      <p class="cost-h">人數設定 <small>（調整後會自動重算，只存在這台裝置）</small></p>
+      <div class="ppl" id="ppl"></div>
+      <p class="ppl-sum" id="ppl-sum"></p>
+    </div>
+
+    <div class="card cost-total" aria-live="polite">
+      <p class="cost-h">全團預估 <small id="cost-excl"></small></p>
+      <p class="cost-big" id="cost-big">—</p>
+      <p class="cost-sub" id="cost-yen"></p>
+      <p class="cost-per" id="cost-per"></p>
+    </div>
+
+    <div class="cost-bars" id="cost-bars"></div>
+    <div id="cost-list"></div>
+
+    <div class="wx-note cost-note">
+      <p>標示說明：<span class="src official">官方</span>官方公告價格、<span class="src listing">牌價</span>售票網站或租車公司的公開價格、<span class="src est">估計</span>依一般行情估算，實際以現場為準。早餐假設含在飯店，未計入。</p>
+      <p>國中生在美麗海水族館算「國中小」，在 Neo Park 算大人，這裡一律用國中小的價格估算。</p>
+      <p id="fx-note"></p>
+      <p>價格來源：<a href="https://churaumi.okinawa/guide/info/" target="_blank" rel="noopener">美麗海水族館官網</a>、<a href="https://iko-yo.net/facilities/2215/tickets/2255" target="_blank" rel="noopener">Neo Park 售票頁（2026/9/28 起）</a>、<a href="https://www.his-j.com/okinawa/op/rentalcar/detail/?opid=5632" target="_blank" rel="noopener">日產租車 8 人座牌價</a>，油價為沖繩縣 2026 年 10 月平均（約 ¥179/L）。</p>
+    </div>
+  </section>
+
   <!-- ========== 待辦 ========== -->
   <section id="todo">
     <h2 class="sec-title"><span class="dot" style="background:#B9DAA5"><svg><use href="#i-check"/></svg></span>出發前待辦</h2>
@@ -736,6 +810,51 @@ function askConfirm(msg){
   }
 ];/*END-TRIP-DATA*/
 
+/* ========== 費用資料（日圓） ==========
+   per: 'person' → p:[大人, 國中小, 4–5 歲, 0–3 歲] 每人價格
+        'car'    → amt 每台金額 × 車數
+        'group'  → amt 全團總額
+        'free'   → 免費
+        'todo'   → 待填
+   src: 'official' 官方價格、'listing' 售票網站／租車公司牌價、'est' 估計
+   day: -1 為整趟共用；item 為該天行程的第幾項（從 0 起算） */
+const CARS = 2;
+const COSTS = [
+  {day:-1, cat:'car',  per:'car',   amt:62700, src:'listing', name:'租車：8 人座 × 2 台（3/13–3/17）', basis:'每台：Noah 等 8 人座 4 晚 5 天 ¥62,700 起（不含保險）'},
+  {day:-1, cat:'car',  per:'car',   amt:12000, src:'est', name:'免責補償＋兒童安全座椅', basis:'每台估計，依租車公司方案而定'},
+  {day:-1, cat:'fuel', per:'car',   amt:5000,  src:'est', name:'油錢', basis:'每台約 300 km、油耗約 11 km/L、油價約 ¥179/L'},
+  {day:-1, cat:'fuel', per:'group', amt:7000,  src:'est', name:'停車費', basis:'景點多半免費停車；主要是那霸飯店 2 晚'},
+  {day:-1, cat:'hotel',  per:'todo', name:'中部海濱飯店 2 晚（3/13–3/15）'},
+  {day:-1, cat:'hotel',  per:'todo', name:'那霸市區飯店 2 晚（3/15–3/17）'},
+  {day:-1, cat:'flight', per:'todo', name:'機票（台中團＋桃園團來回）'},
+  {day:0, item:0, cat:'meal',   per:'person', p:[500,400,300,0],     src:'est', name:'機場便利商店飯糰／麵包'},
+  {day:0, item:1, cat:'ticket', per:'free', name:'瀨長島 免費參觀'},
+  {day:0, item:1, cat:'meal',   per:'person', p:[1500,1000,800,0],   src:'est', name:'幸福鬆餅或塔可飯'},
+  {day:0, item:2, cat:'meal',   per:'person', p:[5000,2500,1500,0],  src:'est', name:'晚餐：飯店 Buffet 或居酒屋'},
+  {day:1, item:0, cat:'ticket', per:'person', p:[2180,710,0,0],      src:'official', name:'美麗海水族館門票', basis:'大人 ¥2,180・國中小 ¥710・6 歲以下免費（高中生 ¥1,440）'},
+  {day:1, item:0, cat:'meal',   per:'person', p:[1500,1000,700,0],   src:'est', name:'午餐：Inoh 自助餐或岸本食堂'},
+  {day:1, item:1, cat:'ticket', per:'free', name:'兒童樂園・福木林道 免費（租腳踏車另計）'},
+  {day:1, item:2, cat:'meal',   per:'person', p:[3000,1500,1000,0],  src:'est', name:'晚餐'},
+  {day:2, item:0, cat:'ticket', per:'person', p:[3100,2100,2100,0],  src:'listing', name:'Neo Park 門票＋小火車＋餵食區', basis:'大人（國中以上）¥3,100・4 歲～國小 ¥2,100・未滿 4 歲免費'},
+  {day:2, item:1, cat:'meal',   per:'person', p:[1800,1000,800,0],   src:'est', name:'午餐：百年古家 大家'},
+  {day:2, item:2, cat:'meal',   per:'person', p:[2500,1500,1000,0],  src:'est', name:'晚餐：美國村'},
+  {day:3, item:0, cat:'ticket', per:'free', name:'波上宮 免費參拜（御守另計）'},
+  {day:3, item:1, cat:'ticket', per:'free', name:'奧武山公園 免費'},
+  {day:3, item:2, cat:'meal',   per:'person', p:[1500,1000,700,0],   src:'est', name:'午餐：PARCO CITY 美食街'},
+  {day:3, item:4, cat:'meal',   per:'person', p:[3500,1800,1200,0],  src:'est', name:'晚餐：國際通周邊'},
+  {day:4, item:3, cat:'meal',   per:'person', p:[1200,800,600,0],    src:'est', name:'機場便當／飯糰'}
+];
+const COST_CAT = {ticket:'門票', meal:'餐費', car:'租車', fuel:'油錢・停車', hotel:'住宿', flight:'機票'};
+
+// 行程卡片上的小費用標籤（顯示大人單價，不受人數影響）
+function costTags(day, item){
+  return COSTS.filter(c=>c.day===day && c.item===item).map(c=>{
+    if(c.per==='free') return `<span class="tag yen"><b aria-hidden="true">¥</b>免費</span>`;
+    if(c.per==='person') return `<span class="tag yen"><b aria-hidden="true">¥</b>${COST_CAT[c.cat]} ${c.src==='est'?'約 ':''}大人 ¥${c.p[0].toLocaleString('en-US')}</span>`;
+    return '';
+  }).join('');
+}
+
 function hashStr(s){let h=5381;for(let i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))|0;return (h>>>0).toString(36)}
 const clone = o => JSON.parse(JSON.stringify(o));
 // 原始資料變了（例如下載的新版網頁）就用新的 key，不會被舊的修改蓋掉
@@ -836,7 +955,7 @@ function showDay(i, animate){
             <h4>${esc(it.h)}</h4>
             <p>${esc(it.p)}</p>
             ${it.tips&&it.tips.length?`<ul class="tips">${it.tips.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}
-            <div class="tags">${(it.tags||[]).filter(([k2,l])=>l.trim()||TAG_ICON[k2]).map(([k2,l])=>`<span class="tag ${k2}">${TAG_ICON[k2]?`<svg aria-hidden="true"><use href="#${TAG_ICON[k2]}"/></svg>`:''}${esc(l)}</span>`).join('')}</div>
+            <div class="tags">${(it.tags||[]).filter(([k2,l])=>l.trim()||TAG_ICON[k2]).map(([k2,l])=>`<span class="tag ${k2}">${TAG_ICON[k2]?`<svg aria-hidden="true"><use href="#${TAG_ICON[k2]}"/></svg>`:''}${esc(l)}</span>`).join('')}${costTags(i,k)}</div>
             ${it.places&&it.places.length?`<div class="maplinks">${it.places.map((p,j)=>`<a class="maplink" href="${gmap(p.q)}" target="_blank" rel="noopener" aria-label="在 Google 地圖開啟 ${esc(p.n)}">${nums[k][j]?`<span class="pin-s d${i+1}" aria-hidden="true">${nums[k][j]}</span>`:''}${esc(p.n)}<span class="ext" aria-hidden="true">Google 地圖 ↗</span></a>`).join('')}</div>`:''}
           </div>
         </li>`).join('')}
@@ -1374,6 +1493,141 @@ const mapIO = new IntersectionObserver(es=>{
   if(es.some(e=>e.isIntersecting)){ mapIO.disconnect(); loadLeaflet(); }
 }, {rootMargin:'400px 0px'});
 mapIO.observe(mapBox);
+
+/* ========== 費用估算 ========== */
+const PPL = [
+  {n:'大人', s:'高中以上'},
+  {n:'國中小', s:'6–15 歲'},
+  {n:'4–5 歲', s:'水族館免費'},
+  {n:'0–3 歲', s:'門票免費'}
+];
+const PPL_KEY = 'okinawa2027-people';
+let people = [9, 0, 2, 2];
+try{
+  const saved = JSON.parse(localStorage.getItem(PPL_KEY));
+  if(Array.isArray(saved) && saved.length === 4 && saved.every(v=>Number.isInteger(v) && v>=0 && v<=30)) people = saved;
+}catch(e){}
+
+// 匯率：預設為 2026/12/8 的值，打開網頁時抓最新匯率（12 小時快取）
+let fx = {rate: 0.2056, date: '2026/12/8', live: false};
+const FX_KEY = 'okinawa2027-fx';
+try{
+  const c = JSON.parse(localStorage.getItem(FX_KEY));
+  if(c && c.rate > 0) fx = c;
+}catch(e){}
+
+const yen = n => '¥' + Math.round(n).toLocaleString('en-US');
+const ntd = n => 'NT$' + (Math.round(n * fx.rate / 10) * 10).toLocaleString('en-US');
+
+function costOf(c){
+  if(c.per === 'person') return c.p.reduce((s,v,i)=>s + v*people[i], 0);
+  if(c.per === 'car') return c.amt * CARS;
+  if(c.per === 'group') return c.amt;
+  return 0;
+}
+function basisOf(c){
+  if(c.basis && c.per !== 'person') return c.basis + (c.per === 'car' ? `，共 ${CARS} 台` : '');
+  if(c.per === 'person'){
+    const parts = c.p.map((v,i)=> people[i] ? `${PPL[i].n} ${v ? yen(v) : '免費'}×${people[i]}` : '').filter(Boolean);
+    return (c.basis ? c.basis + '｜' : '') + parts.join('、');
+  }
+  if(c.per === 'free') return '';
+  if(c.per === 'todo') return '確定後告訴我金額，網頁會更新';
+  return c.basis || '';
+}
+
+function renderPeople(){
+  document.getElementById('ppl').innerHTML = PPL.map((p,i)=>`
+    <div class="ppl-item">
+      <span class="n" id="ppl-n${i}">${p.n}</span><span class="s">${p.s}</span>
+      <div class="ppl-ctl" role="group" aria-labelledby="ppl-n${i}">
+        <button type="button" data-ppl="${i}" data-d="-1" aria-label="${p.n}減少一位" ${people[i]<=0?'disabled':''}>−</button>
+        <output aria-live="polite">${people[i]}</output>
+        <button type="button" data-ppl="${i}" data-d="1" aria-label="${p.n}增加一位" ${people[i]>=30?'disabled':''}>＋</button>
+      </div>
+    </div>`).join('');
+  const total = people.reduce((a,b)=>a+b,0);
+  document.getElementById('ppl-sum').textContent = `共 ${total} 人・${CARS} 台車` + (total !== 13 ? `（行程寫的是 13 人）` : '');
+}
+
+function renderCost(){
+  const byCat = {}; let total = 0, shared = 0, adultOwn = 0;
+  const todoCats = new Set();
+  COSTS.forEach(c=>{
+    const v = costOf(c);
+    byCat[c.cat] = (byCat[c.cat] || 0) + v;
+    total += v;
+    if(c.per === 'todo') todoCats.add(c.cat);
+    if(c.per === 'car' || c.per === 'group') shared += v;
+    if(c.per === 'person') adultOwn += c.p[0];
+  });
+  const excl = [...todoCats].filter(k=>!byCat[k]).map(k=>COST_CAT[k]);
+  document.getElementById('cost-excl').textContent = excl.length ? `（不含${excl.join('、')}）` : '';
+  document.getElementById('cost-big').textContent = '約 ' + ntd(total);
+  document.getElementById('cost-yen').textContent = `${yen(total)}・1 日圓 ≈ ${fx.rate.toFixed(4)} 台幣`;
+  const adults = people[0];
+  document.getElementById('cost-per').innerHTML = adults
+    ? `每位大人約 <b>${ntd(adultOwn + shared / adults)}</b><br><small>自己的門票＋餐費 ${ntd(adultOwn)}，加上平分租車、油錢、停車 ${ntd(shared / adults)}（小孩不分攤）</small>`
+    : '請先設定大人人數';
+
+  const cats = Object.keys(COST_CAT);
+  const max = Math.max(...cats.map(k=>byCat[k] || 0), 1);
+  const color = {ticket:'var(--water)', meal:'var(--yellow)', car:'var(--green)', fuel:'var(--coral)', hotel:'var(--green)', flight:'var(--water)'};
+  document.getElementById('cost-bars').innerHTML = cats.map(k=>{
+    const v = byCat[k] || 0, todo = !v && todoCats.has(k);
+    return `<div class="cbar${todo?' todo':''}"><span>${COST_CAT[k]}</span>
+      <span class="track" aria-hidden="true"><i style="width:${(v/max*100).toFixed(1)}%;background:${color[k]};${v?'':'border-right:0'}"></i></span>
+      <span class="v">${todo ? '待填' : ntd(v)}</span></div>`;
+  }).join('');
+
+  const groups = [{t:'整趟共用', day:-1}].concat(DAYS.map((d,i)=>({t:`Day ${i+1}・${TRIP_DATES[i].slice(5).replace('-','/').replace(/^0/,'')}`, day:i})));
+  const openState = [...document.querySelectorAll('#cost-list details')].map(d=>d.open);
+  document.getElementById('cost-list').innerHTML = groups.map((g,gi)=>{
+    const rows = COSTS.filter(c=>c.day === g.day);
+    const sum = rows.reduce((s,c)=>s+costOf(c), 0);
+    const isOpen = openState.length ? openState[gi] : gi === 0;
+    return `<details class="cgroup"${isOpen?' open':''}>
+      <summary><span class="t">${g.t}</span><span class="v">${ntd(sum)}${rows.some(c=>c.per==='todo')?'＋待填':''}</span></summary>
+      ${rows.map(c=>{
+        const v = costOf(c);
+        const amt = c.per==='todo' ? '待填' : c.per==='free' ? '免費' : `${ntd(v)}<small>${yen(v)}</small>`;
+        const src = c.src ? `<span class="src ${c.src}">${{official:'官方',listing:'牌價',est:'估計'}[c.src]}</span>` : '';
+        const b = basisOf(c);
+        return `<div class="crow${c.per==='todo'?' todo':''}"><div class="nm">${esc(c.name)}${src}${b?`<small>${esc(b)}</small>`:''}</div><div class="amt">${amt}</div></div>`;
+      }).join('')}
+    </details>`;
+  }).join('');
+
+  document.getElementById('fx-note').innerHTML = `匯率 1 日圓 ≈ ${fx.rate.toFixed(4)} 台幣（${fx.live ? '即時，' : ''}${esc(fx.date)} 更新），資料來源：<a href="https://www.exchangerate-api.com" target="_blank" rel="noopener">Rates By Exchange Rate API</a>。台幣金額四捨五入到十位。`;
+}
+
+document.getElementById('ppl').addEventListener('click', e=>{
+  const b = e.target.closest('[data-ppl]'); if(!b) return;
+  const i = +b.dataset.ppl;
+  people[i] = Math.min(30, Math.max(0, people[i] + +b.dataset.d));
+  try{ localStorage.setItem(PPL_KEY, JSON.stringify(people)); }catch(err){}
+  renderPeople(); renderCost();
+  const again = document.querySelector(`[data-ppl="${i}"][data-d="${b.dataset.d}"]`);
+  if(again && !again.disabled) again.focus();
+});
+
+async function loadFx(){
+  try{
+    const c = JSON.parse(localStorage.getItem(FX_KEY));
+    if(c && c.t && Date.now() - c.t < 12 * 36e5){ fx = c; renderCost(); return; }
+  }catch(e){}
+  try{
+    const j = await getJSON('https://open.er-api.com/v6/latest/JPY');
+    const r = j && j.rates && j.rates.TWD;
+    if(r > 0){
+      const d = new Date(j.time_last_update_unix * 1000);
+      fx = {rate: r, date: `${d.getFullYear()}/${d.getMonth()+1}/${d.getDate()}`, live: true, t: Date.now()};
+      try{ localStorage.setItem(FX_KEY, JSON.stringify(fx)); }catch(e){}
+    }
+  }catch(e){}
+  renderCost();
+}
+renderPeople(); renderCost(); loadFx();
 
 /* ========== 選單高亮 ========== */
 const links = [...document.querySelectorAll('.nav a.link')];
