@@ -580,7 +580,7 @@ footer svg{width:120px;height:auto;display:block;margin:0 auto 6px}
     <h2 class="sec-title"><span class="dot" style="background:#B9DAA5"><svg viewBox="0 0 24 24"><path d="M12 22s-7-7.2-7-12a7 7 0 0 1 14 0c0 4.8-7 12-7 12z" fill="#F2A497" stroke="#3E3A39" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="10" r="2.6" fill="#FFFCF6" stroke="#3E3A39" stroke-width="2"/></svg></span>景點地圖</h2>
     <div class="map-filter" id="map-filter" role="group" aria-label="選擇要顯示哪一天的景點"></div>
     <div class="map-wrap"><div id="leaflet" role="region" aria-label="沖繩景點地圖"><p class="map-msg">地圖載入中…</p></div></div>
-    <p class="map-note">位置為大致標示，號碼和每日行程卡片上的一樣。點標記可以開啟 Google 地圖導航；虛線框的標記是飯店區域（飯店尚未確定）。</p>
+    <p class="map-note">位置為大致標示，號碼和每日行程卡片上的一樣。電腦可用滑鼠滾輪縮放，手機用兩指縮放。點標記可以開啟 Google 地圖導航；虛線框的標記是飯店區域（飯店尚未確定）。</p>
   </section>
 
   <!-- ========== 待辦 ========== -->
@@ -1303,7 +1303,7 @@ function buildMap(){
   const L = window.L;
   const still = reduceMotion.matches;
   lmap = L.map(mapBox, {
-    scrollWheelZoom: false, zoomAnimation: !still, fadeAnimation: !still, markerZoomAnimation: !still,
+    scrollWheelZoom: true, wheelPxPerZoomLevel: 100, zoomAnimation: !still, fadeAnimation: !still, markerZoomAnimation: !still,
     attributionControl: true
   });
   lmap.attributionControl.setPrefix(false);
