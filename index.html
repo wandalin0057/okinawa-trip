@@ -250,6 +250,38 @@ footer svg{width:120px;height:auto;display:block;margin:0 auto 6px}
 .add-item{display:block;width:100%;padding:10px;border:3px dashed var(--ink);border-radius:var(--r-md);background:var(--paper);font-size:16px;margin:0 0 8px}
 .note-fld{border:var(--line);border-radius:var(--r-md);padding:4px 14px 12px;background:var(--green-l)}
 
+/* ---------- 天氣 ---------- */
+.wx-now{display:flex;align-items:center;gap:14px;background:var(--water-l)}
+.wx-now .ic{width:72px;height:72px;flex:none;border:var(--line);border-radius:50%;background:var(--paper);padding:8px}
+.wx-now .ic svg,.wx-day svg,.day-wx svg{width:100%;height:100%;display:block}
+.wx-now .t{font-size:40px;line-height:1}
+.wx-now .lbl{font-size:15px}
+.wx-now small{display:block;font-size:13px}
+.wx-days{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-top:12px}
+.wx-day{
+  border:var(--line);border-radius:var(--r-md);background:var(--paper);padding:6px 2px 8px;
+  display:flex;flex-direction:column;align-items:center;line-height:1.25;text-align:center;
+  transition:transform .2s cubic-bezier(.34,1.56,.64,1);
+}
+.wx-day:hover{transform:translateY(-3px)}
+.wx-day:active{transform:scale(.94)}
+.wx-day .d{font-size:12px}
+.wx-day .dt{font-size:15px}
+.wx-day .loc{font-size:12px}
+.wx-day .ic{width:38px;height:38px;margin:2px 0}
+.wx-day .hi,.wx-day .lo{font-weight:400;font-size:15px;border:2px solid var(--ink);border-radius:999px;padding:0 6px;margin-top:2px;font-variant-numeric:tabular-nums}
+.wx-day .hi{background:var(--coral)} .wx-day .lo{background:var(--water)}
+.wx-day small{font-size:12px;margin-top:3px}
+.wx-day .src{font-size:12px;margin-top:3px;border-top:2px dotted var(--ink);padding-top:2px;width:80%}
+.wx-day.fc .src{background:var(--yellow);border:2px solid var(--ink);border-radius:999px;width:auto;padding:0 6px}
+.wx-note{margin-top:12px;font-size:14px;background:var(--yellow-l);border:2px dashed var(--ink);border-radius:var(--r-sm);padding:8px 12px}
+.wx-note p + p{margin-top:4px}
+.wx-note a{text-underline-offset:3px}
+.day-wx{display:flex;align-items:center;gap:6px;font-size:14px;margin-top:4px}
+.day-wx:empty{display:none}
+.day-wx .ic{width:24px;height:24px;flex:none}
+@media (min-width:640px){ .wx-day .ic{width:48px;height:48px} }
+
 /* ---------- 確認視窗 ---------- */
 .modal{position:fixed;inset:0;z-index:100;background:rgba(62,58,57,.35);display:grid;place-items:center;padding:20px}
 .modal[hidden]{display:none}
@@ -287,6 +319,7 @@ footer svg{width:120px;height:auto;display:block;margin:0 auto 6px}
   <ul>
     <li><a class="link" href="#home">首頁</a></li>
     <li><a class="link" href="#flights">航班</a></li>
+    <li><a class="link" href="#weather">天氣</a></li>
     <li><a class="link" href="#days">行程</a></li>
     <li><a class="link" href="#todo">待辦</a></li>
     <li><a class="link" href="#stay">住宿</a></li>
@@ -445,6 +478,21 @@ footer svg{width:120px;height:auto;display:block;margin:0 auto 6px}
           <p class="note">11:00–11:15 抵達機場報到</p>
         </div>
       </article>
+    </div>
+  </section>
+
+  <!-- ========== 天氣 ========== -->
+  <section id="weather">
+    <h2 class="sec-title"><span class="dot" style="background:#F6D27A"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="5" fill="#FFFCF6" stroke="#3E3A39" stroke-width="2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M5 19l2-2" stroke="#3E3A39" stroke-width="2" stroke-linecap="round"/></svg></span>沖繩天氣</h2>
+    <div class="card wx-now" id="wx-now" aria-live="polite">
+      <div class="ic" aria-hidden="true"></div>
+      <div><p class="lbl">正在讀取那霸天氣…</p></div>
+    </div>
+    <div class="wx-days" id="wx-days" aria-label="旅行 5 天的天氣"></div>
+    <div class="wx-note" id="wx-note">
+      <p id="wx-status"></p>
+      <p>3 月的沖繩早晚偏涼、海邊風大，記得幫小孩帶薄外套。</p>
+      <p>天氣資料：<a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a></p>
     </div>
   </section>
 
@@ -698,7 +746,7 @@ function showDay(i, animate){
   else panel.innerHTML = `
     <div class="day-head">
       <div class="icon" aria-hidden="true">${ICONS[day.icon]}</div>
-      <div><h3>Day ${i+1}｜${esc(day.title)}</h3><p class="tagline">${esc(day.tagline)}</p></div>
+      <div><h3>Day ${i+1}｜${esc(day.title)}</h3><p class="tagline">${esc(day.tagline)}</p><p class="day-wx" data-wx></p></div>
     </div>
     <ol class="timeline">
       ${day.items.map((it,k)=>`
@@ -713,6 +761,7 @@ function showDay(i, animate){
         </li>`).join('')}
     </ol>
     ${day.note&&day.note.trim()?`<div class="day-note"><b>註</b>${esc(day.note)}</div>`:''}`;
+  if(!editing) fillDayWx(i);
   if(animate && !reduceMotion.matches){
     panel.classList.remove('bounce-in'); void panel.offsetWidth; panel.classList.add('bounce-in');
   }
@@ -1015,6 +1064,147 @@ document.getElementById('reset').addEventListener('click',()=>{
   });
 });
 updateCount();
+
+/* ========== 天氣（Open-Meteo，免金鑰） ========== */
+var WXD = [];   // 每天的天氣摘要；用 var 讓 showDay 在初始化時也能安全讀取
+function fillDayWx(i){
+  const el = panel.querySelector('[data-wx]');
+  if(!el) return;
+  const w = WXD[i];
+  if(!w){ el.innerHTML = ''; return; }
+  el.innerHTML = `<span class="ic">${wxIcon(w.icon)}</span><span>${w.loc}・${w.type==='fc' ? w.label : '往年平均'} ${w.hi}° / ${w.lo}°${w.type==='fc' ? `・降雨 ${w.pop}` : `・${w.rain}`}</span>`;
+}
+
+const WX_LOC = [
+  {n:'那霸', lat:26.2124, lon:127.6792},
+  {n:'本部', lat:26.6944, lon:127.8775},
+  {n:'名護', lat:26.5917, lon:127.9775}
+];
+const WX_DAY = [0, 1, 2, 0, 0];   // Day1 那霸、Day2 本部（海洋博）、Day3 名護、Day4–5 那霸
+const TRIP_DATES = ['2027-03-13','2027-03-14','2027-03-15','2027-03-16','2027-03-17'];
+const CLIMATE_YEARS = '2021–2025';
+const S = 'stroke="#3E3A39" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"';
+const CLOUD = `<path d="M12 36h24a8 8 0 0 0-1.5-15.9A10 10 0 0 0 15.5 19 8.5 8.5 0 0 0 12 36z" fill="#FFFCF6" ${S}/>`;
+const WX_SVG = {
+  sun: `<g class="a-spin"><path d="M24 3v6M24 39v6M3 24h6M39 24h6M9 9l4 4M35 35l4 4M39 9l-4 4M9 39l4-4" ${S}/></g><circle cx="24" cy="24" r="10" fill="#F6D27A" ${S}/>`,
+  partly: `<g class="a-float"><circle cx="17" cy="16" r="9" fill="#F6D27A" ${S}/></g><g transform="translate(4 4) scale(.92)">${CLOUD}</g>`,
+  cloud: `<g class="a-float">${CLOUD}</g>`,
+  rain: `<g transform="translate(0 -5)">${CLOUD}</g><g class="a-bob" fill="#A8D3E6" stroke="#3E3A39" stroke-width="2"><path d="M16 37q-3 4 0 6t3-2z"/><path d="M25 37q-3 4 0 6t3-2z"/><path d="M34 37q-3 4 0 6t3-2z"/></g>`,
+  storm: `<g transform="translate(0 -5)">${CLOUD}</g><path class="a-bob" d="M25 32l-6 8h5l-3 7 9-10h-5l3-5z" fill="#F6D27A" stroke="#3E3A39" stroke-width="2" stroke-linejoin="round"/>`
+};
+const wxIcon = k => `<svg viewBox="0 0 48 48" aria-hidden="true">${WX_SVG[k] || WX_SVG.cloud}</svg>`;
+function wxInfo(c){
+  if(c === 0) return ['sun','晴'];
+  if(c === 1) return ['partly','晴時多雲'];
+  if(c === 2) return ['partly','多雲'];
+  if(c === 3) return ['cloud','陰'];
+  if(c === 45 || c === 48) return ['cloud','霧'];
+  if(c >= 51 && c <= 57) return ['rain','毛毛雨'];
+  if(c >= 61 && c <= 67) return ['rain','下雨'];
+  if(c >= 80 && c <= 82) return ['rain','陣雨'];
+  if(c >= 95) return ['storm','雷雨'];
+  return ['cloud','多雲'];
+}
+const r0 = v => (v == null || isNaN(v)) ? '—' : Math.round(v);
+
+const WX_KEY = 'okinawa2027-wx-v1';
+async function getJSON(url){
+  const ctl = new AbortController(), t = setTimeout(()=>ctl.abort(), 12000);
+  try{
+    const r = await fetch(url, {signal: ctl.signal});
+    if(!r.ok) throw new Error('HTTP ' + r.status);
+    return await r.json();
+  }finally{ clearTimeout(t); }
+}
+function summariseClimate(j){
+  const d = j && j.daily; if(!d || !d.time) return null;
+  return TRIP_DATES.map(date=>{
+    const md = date.slice(5);
+    const idx = d.time.map((t,k)=>t.slice(5)===md ? k : -1).filter(k=>k>=0);
+    const avg = a => a.length ? a.reduce((s,v)=>s+v,0)/a.length : null;
+    const hi = avg(idx.map(k=>d.temperature_2m_max[k]).filter(v=>v!=null));
+    const lo = avg(idx.map(k=>d.temperature_2m_min[k]).filter(v=>v!=null));
+    const rainy = idx.filter(k=>(d.precipitation_sum[k]||0) >= 1).length;
+    return {hi, lo, rainy, n: idx.length};
+  });
+}
+
+async function loadWeather(){
+  let cache = {};
+  try{ cache = JSON.parse(localStorage.getItem(WX_KEY)) || {}; }catch(e){}
+  const now = Date.now();
+  let fc = cache.fc && now - cache.fcT < 36e5 ? cache.fc : null;           // 預報快取 1 小時
+  let cl = cache.cl && now - cache.clT < 30 * 864e5 ? cache.cl : null;     // 往年資料快取 30 天
+  const lat = WX_LOC.map(l=>l.lat).join(','), lon = WX_LOC.map(l=>l.lon).join(',');
+  const jobs = [];
+  if(!fc) jobs.push(getJSON(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,relative_humidity_2m,weather_code,wind_speed_10m&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Asia%2FTokyo&forecast_days=16`)
+    .then(j=>{ fc = Array.isArray(j) ? j : [j]; cache.fc = fc; cache.fcT = now; }).catch(()=>{}));
+  if(!cl) jobs.push(getJSON(`https://archive-api.open-meteo.com/v1/archive?latitude=${WX_LOC[0].lat}&longitude=${WX_LOC[0].lon}&start_date=2021-03-13&end_date=2025-03-17&daily=temperature_2m_max,temperature_2m_min,precipitation_sum&timezone=Asia%2FTokyo`)
+    .then(j=>{ cl = summariseClimate(j); if(cl){ cache.cl = cl; cache.clT = now; } }).catch(()=>{}));
+  await Promise.all(jobs);
+  try{ localStorage.setItem(WX_KEY, JSON.stringify(cache)); }catch(e){}
+  renderWeather(fc, cl);
+}
+
+function renderWeather(fc, cl){
+  // 那霸現在
+  const box = document.getElementById('wx-now');
+  const cur = fc && fc[0] && fc[0].current;
+  if(cur){
+    const [ic, label] = wxInfo(cur.weather_code);
+    box.innerHTML = `<div class="ic">${wxIcon(ic)}</div>
+      <div><p class="lbl">那霸現在・${label}</p><p class="t">${r0(cur.temperature_2m)}°C</p>
+      <small>濕度 ${r0(cur.relative_humidity_2m)}%・風速 ${r0(cur.wind_speed_10m)} km/h・當地 ${String(cur.time).slice(11,16)} 更新</small></div>`;
+  }else{
+    box.innerHTML = `<div class="ic">${wxIcon('cloud')}</div><div><p class="lbl">目前無法取得即時天氣，請稍後重新整理。</p></div>`;
+  }
+
+  // 旅行 5 天
+  let fcDays = 0;
+  WXD = TRIP_DATES.map((date,i)=>{
+    const loc = WX_LOC[WX_DAY[i]];
+    const f = fc && fc[WX_DAY[i]] && fc[WX_DAY[i]].daily;
+    const k = f ? f.time.indexOf(date) : -1;
+    if(k >= 0){
+      fcDays++;
+      const [ic, label] = wxInfo(f.weather_code[k]);
+      const p = f.precipitation_probability_max[k];
+      return {type:'fc', loc:loc.n, icon:ic, label, hi:r0(f.temperature_2m_max[k]), lo:r0(f.temperature_2m_min[k]), pop: p == null ? '—' : p + '%'};
+    }
+    const c = cl && cl[i];
+    if(c && c.n){
+      return {type:'cl', loc:loc.n, icon: c.rainy*2 >= c.n ? 'rain' : 'partly', hi:r0(c.hi), lo:r0(c.lo), rain:`${c.n} 年中 ${c.rainy} 年下雨`, rainShort:`雨 ${c.rainy}/${c.n} 年`};
+    }
+    return null;
+  });
+
+  document.getElementById('wx-days').innerHTML = WXD.map((w,i)=>{
+    const [m,d] = TRIP_DATES[i].slice(5).split('-').map(Number);
+    if(!w) return `<button type="button" class="wx-day" data-day="${i}"><span class="d">Day ${i+1}</span><span class="dt">${m}/${d}</span><small>暫無資料</small></button>`;
+    return `<button type="button" class="wx-day ${w.type}" data-day="${i}" aria-label="Day ${i+1} ${m}/${d} ${w.loc} ${w.type==='fc'?w.label:'往年平均'} 最高 ${w.hi} 度 最低 ${w.lo} 度">
+      <span class="d">Day ${i+1}</span><span class="dt">${m}/${d}</span><span class="loc">${w.loc}</span>
+      <span class="ic">${wxIcon(w.icon)}</span>
+      <b class="hi">${w.hi}°</b><b class="lo">${w.lo}°</b>
+      <small>${w.type==='fc' ? '降雨 ' + w.pop : w.rainShort}</small>
+      <span class="src">${w.type==='fc' ? '預報' : '往年'}</span>
+    </button>`;
+  }).join('');
+
+  const st = document.getElementById('wx-status');
+  if(fcDays === TRIP_DATES.length) st.textContent = '旅行 5 天都已進入預報範圍，數字每小時更新。';
+  else if(fcDays > 0) st.textContent = `已有 ${fcDays} 天進入預報範圍；其餘先顯示 ${CLIMATE_YEARS} 年同一天的平均。`;
+  else if(cl) st.textContent = `離出發還太遠，還沒有預報。2/26（出發前 16 天）起會自動換成實際預報；現在先顯示 ${CLIMATE_YEARS} 年同一天的平均氣溫和下雨年數。`;
+  else st.textContent = '目前無法取得天氣資料，請稍後重新整理。';
+
+  if(!editing) fillDayWx(current);
+}
+
+document.getElementById('wx-days').addEventListener('click', e=>{
+  const b = e.target.closest('[data-day]'); if(!b) return;
+  showDay(+b.dataset.day, true);
+  document.getElementById('days').scrollIntoView({behavior: reduceMotion.matches ? 'auto' : 'smooth'});
+});
+loadWeather();
 
 /* ========== 選單高亮 ========== */
 const links = [...document.querySelectorAll('.nav a.link')];
