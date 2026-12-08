@@ -1070,7 +1070,7 @@ var WXD = [];   // 每天的天氣摘要；用 var 讓 showDay 在初始化時�
 function fillDayWx(i){
   const el = panel.querySelector('[data-wx]');
   if(!el) return;
-  const w = WXD[i];
+  const w = WXD && WXD[i];   // 初次顯示時天氣還沒載入，WXD 仍是 undefined
   if(!w){ el.innerHTML = ''; return; }
   el.innerHTML = `<span class="ic">${wxIcon(w.icon)}</span><span>${w.loc}・${w.type==='fc' ? w.label : '往年平均'} ${w.hi}° / ${w.lo}°${w.type==='fc' ? `・降雨 ${w.pop}` : `・${w.rain}`}</span>`;
 }
