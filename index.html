@@ -300,6 +300,30 @@ footer svg{width:120px;height:auto;display:block;margin:0 auto 6px}
 .pin-s{width:26px;height:26px;font-size:13px;flex:none}
 .d1{background:var(--coral)} .d2{background:var(--water)} .d3{background:var(--green)} .d4{background:var(--yellow)} .d5{background:var(--paper)}
 
+/* ---------- 景點介紹 ---------- */
+.maplink.intro{padding-left:12px;background:var(--yellow-l)}
+.maplink.intro:hover{background:var(--yellow)}
+.spots{display:grid;gap:16px}
+@media (min-width:640px){ .spots{grid-template-columns:1fr 1fr} }
+@media (min-width:1000px){ .spots{grid-template-columns:1fr 1fr 1fr} }
+.spot{background:var(--paper);border:var(--line);border-radius:var(--r-lg);overflow:hidden;display:flex;flex-direction:column;scroll-margin-top:calc(var(--nav-h) + 16px)}
+.spot .art{border-bottom:var(--line);aspect-ratio:2 / 1;position:relative}
+.spot .art svg{display:block;width:100%;height:100%}
+.spot .day-chip{position:absolute;left:10px;top:10px;font-size:13px;line-height:1;padding:5px 10px;border:2px solid var(--ink);border-radius:999px}
+.spot .body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.spot h3{font-size:21px;line-height:1.35}
+.spot h3 small{font-size:inherit;color:#8A6F2E}
+.spot .jp{font-size:14px;color:#6B6563;margin-top:-4px}
+.spot .desc{font-size:16px}
+.spot ul{list-style:none;display:flex;flex-direction:column;gap:6px;font-size:15px}
+.spot li{position:relative;padding-left:18px}
+.spot li::before{content:"";position:absolute;left:2px;top:.6em;width:8px;height:8px;border-radius:50%;background:var(--ink)}
+.spot li b{font-weight:normal;color:#6B6563}
+.spot .maplink{align-self:flex-start;margin-top:auto;padding-left:12px}
+.spot.flash{animation:flash 1.4s ease-out}
+@keyframes flash{0%,40%{box-shadow:0 0 0 6px var(--yellow)}100%{box-shadow:0 0 0 0 transparent}}
+.spot-note{font-size:14px;color:#6B6563;margin-top:12px}
+
 /* ---------- 景點地圖 ---------- */
 .map-filter{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
 .map-filter button{
@@ -428,6 +452,7 @@ footer svg{width:120px;height:auto;display:block;margin:0 auto 6px}
     <li><a class="link" href="#flights">航班</a></li>
     <li><a class="link" href="#weather">天氣</a></li>
     <li><a class="link" href="#days">行程</a></li>
+    <li><a class="link" href="#spots">景點</a></li>
     <li><a class="link" href="#map">地圖</a></li>
     <li><a class="link" href="#cost">費用</a></li>
     <li><a class="link" href="#todo">待辦</a></li>
@@ -621,6 +646,14 @@ footer svg{width:120px;height:auto;display:block;margin:0 auto 6px}
     <div id="day-panel" role="tabpanel" aria-live="polite"></div>
   </section>
 
+  <!-- ========== 景點介紹 ========== -->
+  <section id="spots">
+    <h2 class="sec-title"><span class="dot" style="background:#F2A497"><svg viewBox="0 0 24 24"><path d="M4 5h7a2 2 0 0 1 1 1v14a3 3 0 0 0-2-1H4zM20 5h-7a2 2 0 0 0-1 1v14a3 3 0 0 1 2-1h6z" fill="#FFFCF6" stroke="#3E3A39" stroke-width="2" stroke-linejoin="round"/></svg></span>景點介紹</h2>
+    <div class="map-filter" id="spot-filter" role="group" aria-label="選擇要看哪一天的景點"></div>
+    <div class="spots" id="spot-list"></div>
+    <p class="spot-note">營業時間與價格以 2026 年 12 月查到的資料為準，出發前一週再確認一次比較保險。</p>
+  </section>
+
   <!-- ========== 景點地圖 ========== -->
   <section id="map">
     <h2 class="sec-title"><span class="dot" style="background:#B9DAA5"><svg viewBox="0 0 24 24"><path d="M12 22s-7-7.2-7-12a7 7 0 0 1 14 0c0 4.8-7 12-7 12z" fill="#F2A497" stroke="#3E3A39" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="10" r="2.6" fill="#FFFCF6" stroke="#3E3A39" stroke-width="2"/></svg></span>景點地圖</h2>
@@ -650,7 +683,7 @@ footer svg{width:120px;height:auto;display:block;margin:0 auto 6px}
     <div id="cost-list"></div>
 
     <div class="wx-note cost-note">
-      <p>標示說明：<span class="src official">官方</span>官方公告價格、<span class="src listing">牌價</span>售票網站或租車公司的公開價格、<span class="src est">估計</span>依一般行情估算，實際以現場為準。早餐假設含在飯店，未計入。</p>
+      <p>標示說明：<span class="src official">官方</span>官方公告價格、<span class="src listing">牌價</span>售票網站或租車公司的公開價格、<span class="src est">估計</span>依一般行情估算，實際以現場為準。早餐假設含在飯店，未計入；機票大家各自訂好，不列入。</p>
       <p>國中生在美麗海水族館算「國中小」，在 Neo Park 算大人，這裡一律用國中小的價格估算。</p>
       <p id="fx-note"></p>
       <p>價格來源：<a href="https://churaumi.okinawa/guide/info/" target="_blank" rel="noopener">美麗海水族館官網</a>、<a href="https://iko-yo.net/facilities/2215/tickets/2255" target="_blank" rel="noopener">Neo Park 售票頁（2026/9/28 起）</a>、<a href="https://www.his-j.com/okinawa/op/rentalcar/detail/?opid=5632" target="_blank" rel="noopener">日產租車 8 人座牌價</a>，油價為沖繩縣 2026 年 10 月平均（約 ¥179/L）。</p>
@@ -826,7 +859,6 @@ const COSTS = [
   {day:-1, cat:'fuel', per:'group', amt:7000,  src:'est', name:'停車費', basis:'景點多半免費停車；主要是那霸飯店 2 晚'},
   {day:-1, cat:'hotel',  per:'todo', name:'中部海濱飯店 2 晚（3/13–3/15）'},
   {day:-1, cat:'hotel',  per:'todo', name:'那霸市區飯店 2 晚（3/15–3/17）'},
-  {day:-1, cat:'flight', per:'todo', name:'機票（台中團＋桃園團來回）'},
   {day:0, item:0, cat:'meal',   per:'person', p:[500,400,300,0],     src:'est', name:'機場便利商店飯糰／麵包'},
   {day:0, item:1, cat:'ticket', per:'free', name:'瀨長島 免費參觀'},
   {day:0, item:1, cat:'meal',   per:'person', p:[1500,1000,800,0],   src:'est', name:'幸福鬆餅或塔可飯'},
@@ -844,7 +876,7 @@ const COSTS = [
   {day:3, item:4, cat:'meal',   per:'person', p:[3500,1800,1200,0],  src:'est', name:'晚餐：國際通周邊'},
   {day:4, item:3, cat:'meal',   per:'person', p:[1200,800,600,0],    src:'est', name:'機場便當／飯糰'}
 ];
-const COST_CAT = {ticket:'門票', meal:'餐費', car:'租車', fuel:'油錢・停車', hotel:'住宿', flight:'機票'};
+const COST_CAT = {ticket:'門票', meal:'餐費', car:'租車', fuel:'油錢・停車', hotel:'住宿'};
 
 // 行程卡片上的小費用標籤（顯示大人單價，不受人數影響）
 function costTags(day, item){
@@ -854,6 +886,171 @@ function costTags(day, item){
     return '';
   }).join('');
 }
+
+/* ========== 景點介紹資料 ==========
+   q 對應行程裡地點的 q（Google 搜尋字），行程卡片會自動出現「看介紹」 */
+const SK = 'stroke="#3E3A39" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"';
+const SEA = `<path d="M0 80q12-6 25 0t25 0 25 0 25 0 25 0 25 0 25 0 25 0V100H0z" fill="#A8D3E6" ${SK}/><g class="a-wave"><path d="M14 92h14M64 90h14M120 93h14M170 90h14" stroke="#FFFCF6" stroke-width="3" stroke-linecap="round"/></g>`;
+const SPOT_ART = {
+  umikaji:`<rect width="200" height="100" fill="#FBE3DE"/>
+    <circle cx="168" cy="24" r="11" fill="#F6D27A" ${SK} class="a-float"/>
+    <g class="a-plane"><g transform="translate(26 14)"><path d="M22 12l-7 13h6l13-11z" fill="#F2A497" ${SK}/><path d="M1 11q0-6 8-6h32q9 0 11 6-2 6-11 6H9q-8 0-8-6z" fill="#FFFCF6" ${SK}/><path d="M5 7L1-1h7l8 7" fill="#F2A497" ${SK}/><circle cx="32" cy="11" r="2" fill="#A8D3E6"/><circle cx="40" cy="11" r="2" fill="#A8D3E6"/></g></g>
+    <path d="M58 82V64h26v-8h26v-8h26v-8h26v42z" fill="#FFFCF6" ${SK}/>
+    <g fill="#A8D3E6" stroke="#3E3A39" stroke-width="2"><rect x="64" y="68" width="12" height="9" rx="2"/><rect x="90" y="60" width="12" height="9" rx="2"/><rect x="116" y="52" width="12" height="9" rx="2"/><rect x="142" y="44" width="12" height="9" rx="2"/></g>
+    <path d="M84 64v18M110 56v26M136 48v34" stroke="#3E3A39" stroke-width="2"/>
+    ${SEA}`,
+  churaumi:`<rect width="200" height="100" fill="#A8D3E6"/>
+    <path d="M0 18h200" stroke="#E2F1F7" stroke-width="3" stroke-dasharray="10 12"/>
+    <g class="a-swim"><path d="M36 54q34-24 92-12 18 4 26 12-8 9-26 13-58 12-92-13z" fill="#6E9FB4" ${SK}/>
+      <path d="M150 54l24-16-6 16 6 16z" fill="#6E9FB4" ${SK}/><path d="M92 42l8-14 8 14" fill="#6E9FB4" ${SK}/>
+      <path d="M40 58q34 14 88 8" fill="none" stroke="#3E3A39" stroke-width="2"/><path d="M38 55q6 4 14 2" fill="none" stroke="#3E3A39" stroke-width="2.5"/>
+      <g fill="#FFFCF6"><circle cx="70" cy="48" r="2.4"/><circle cx="82" cy="44" r="2.4"/><circle cx="96" cy="50" r="2.4"/><circle cx="110" cy="45" r="2.4"/><circle cx="124" cy="51" r="2.4"/><circle cx="86" cy="54" r="2.4"/><circle cx="138" cy="49" r="2.4"/></g>
+      <circle cx="50" cy="51" r="2.6" fill="#3E3A39"/></g>
+    <g class="a-float" fill="#E2F1F7" stroke="#3E3A39" stroke-width="2"><circle cx="30" cy="34" r="4"/><circle cx="22" cy="24" r="3"/><circle cx="168" cy="30" r="3.5"/></g>
+    <path d="M0 88q20-8 40 0t40 0V100H0zM120 92q20-10 40-4t40 0V100h-80z" fill="#F6D27A" ${SK}/>`,
+  kishimoto:`<rect width="200" height="100" fill="#FCF0CF"/>
+    <g class="a-float" fill="none" stroke="#3E3A39" stroke-width="3" stroke-linecap="round"><path d="M82 30q-6-8 0-14t0-14"/><path d="M100 28q-6-8 0-14t0-14"/><path d="M118 30q-6-8 0-14t0-14"/></g>
+    <path d="M150 20L118 52M162 26L124 54" stroke="#3E3A39" stroke-width="4" stroke-linecap="round"/>
+    <path d="M44 50h112q-4 36-56 36T44 50z" fill="#F2A497" ${SK}/>
+    <path d="M44 50h112" stroke="#3E3A39" stroke-width="3"/>
+    <path d="M54 50q10-6 20 0t20 0 20 0 20 0 12-2" fill="none" stroke="#F6D27A" stroke-width="5" stroke-linecap="round"/>
+    <rect x="64" y="40" width="30" height="12" rx="4" fill="#C98B6B" ${SK}/>
+    <circle cx="116" cy="46" r="6" fill="#B9DAA5" ${SK}/>
+    <path d="M70 70q30 8 60 0" fill="none" stroke="#FFFCF6" stroke-width="3" stroke-linecap="round"/>
+    <rect x="0" y="86" width="200" height="14" fill="#C98B6B" ${SK}/>`,
+  chibikko:`<rect width="200" height="100" fill="#E6F2DE"/>
+    <circle cx="170" cy="22" r="10" fill="#F6D27A" ${SK} class="a-float"/>
+    <path d="M30 86L62 30l32 56z" fill="#FFFCF6" ${SK}/>
+    <path d="M46 58l32 0M38 72h48M62 30v56M46 58l16 28M78 58L62 86" fill="none" stroke="#3E3A39" stroke-width="2"/>
+    <path d="M62 30l-6-12h12z" fill="#F2A497" ${SK}/>
+    <path d="M94 50h28q34 0 52 36" fill="none" stroke="#3E3A39" stroke-width="11" stroke-linecap="round"/>
+    <path d="M94 50h28q34 0 52 36" fill="none" stroke="#F6D27A" stroke-width="5" stroke-linecap="round"/>
+    <path d="M94 50v36" stroke="#3E3A39" stroke-width="3"/>
+    <g class="a-bob"><circle cx="128" cy="38" r="6" fill="#F2A497" ${SK}/><path d="M128 44v4" stroke="#3E3A39" stroke-width="3"/></g>
+    <rect x="0" y="86" width="200" height="14" fill="#B9DAA5" ${SK}/>`,
+  bise:`<rect width="200" height="100" fill="#E6F2DE"/>
+    <path d="M84 100l12-60h8l12 60z" fill="#FCF0CF" ${SK}/>
+    <g fill="#B9DAA5" ${SK}>
+      <circle cx="20" cy="40" r="20"/><circle cx="52" cy="34" r="17"/><circle cx="74" cy="30" r="12"/>
+      <circle cx="180" cy="40" r="20"/><circle cx="148" cy="34" r="17"/><circle cx="126" cy="30" r="12"/></g>
+    <path d="M20 60v40M52 51v49M74 42v58M180 60v40M148 51v49M126 42v58" stroke="#3E3A39" stroke-width="4"/>
+    <g class="a-drift"><g transform="translate(34 70)">
+      <rect x="18" y="0" width="22" height="14" rx="3" fill="#F2A497" ${SK}/><circle cx="29" cy="18" r="5" fill="#FFFCF6" ${SK}/>
+      <ellipse cx="6" cy="12" rx="10" ry="7" fill="#8E8A88" ${SK}/><path d="M-4 8q-4-6 2-6M14 6q4-5 0-6" fill="none" stroke="#3E3A39" stroke-width="2.5"/></g></g>`,
+  neopark:`<rect width="200" height="100" fill="#FBE3DE"/>
+    <ellipse cx="110" cy="88" rx="80" ry="12" fill="#A8D3E6" ${SK}/>
+    <g class="a-sway"><path d="M86 30q-4-14 8-16 10 0 8 10-2 10-10 18" fill="none" stroke="#3E3A39" stroke-width="10" stroke-linecap="round"/>
+      <path d="M86 30q-4-14 8-16 10 0 8 10-2 10-10 18" fill="none" stroke="#F2A497" stroke-width="4" stroke-linecap="round"/>
+      <path d="M84 30l-8 6 6 2z" fill="#3E3A39"/><circle cx="90" cy="20" r="1.8" fill="#3E3A39"/></g>
+    <path d="M90 66q-2-20 18-22 22 0 22 14 0 12-22 12-14 0-18-4z" fill="#F2A497" ${SK}/>
+    <path d="M106 70v18M112 70l6 8-6 10" fill="none" stroke="#3E3A39" stroke-width="3" stroke-linecap="round"/>
+    <g class="a-drift"><g transform="translate(14 54)">
+      <rect x="0" y="0" width="30" height="20" rx="5" fill="#F6D27A" ${SK}/><rect x="6" y="4" width="10" height="7" rx="1.5" fill="#A8D3E6" stroke="#3E3A39" stroke-width="2"/>
+      <rect x="20" y="-8" width="6" height="8" fill="#3E3A39"/><circle cx="8" cy="22" r="4" fill="#3E3A39"/><circle cx="22" cy="22" r="4" fill="#3E3A39"/></g></g>
+    <g class="a-float2" fill="#FFFCF6" ${SK}><path d="M160 20h18a4 4 0 0 0-3-7 6 6 0 0 0-10-1 4 4 0 0 0-5 8z"/></g>`,
+  ufuya:`<rect width="200" height="100" fill="#FCF0CF"/>
+    <circle cx="30" cy="54" r="18" fill="#B9DAA5" ${SK}/><path d="M30 72v16" stroke="#3E3A39" stroke-width="4"/>
+    <path d="M44 52l56-26 56 26z" fill="#F2A497" ${SK}/>
+    <path d="M62 44h76M78 36h44" stroke="#FFFCF6" stroke-width="3" stroke-linecap="round"/>
+    <rect x="54" y="52" width="92" height="34" fill="#FFFCF6" ${SK}/>
+    <path d="M70 52v34M100 52v34M130 52v34" stroke="#3E3A39" stroke-width="2"/>
+    <rect x="80" y="62" width="14" height="24" fill="#C98B6B" stroke="#3E3A39" stroke-width="2"/>
+    <g class="a-bob"><path d="M96 14q4-6 8 0l-2 4h-4z" fill="#F6D27A" ${SK}/></g>
+    <path d="M172 30q12 20 4 56" fill="none" stroke="#A8D3E6" stroke-width="8" stroke-linecap="round"/>
+    <rect x="0" y="86" width="200" height="14" fill="#B9DAA5" ${SK}/>`,
+  americanv:`<rect width="200" height="100" fill="#E2F1F7"/>
+    <path d="M132 70a28 28 0 0 1 56 0z" fill="#F2A497" ${SK} class="a-float"/>
+    <rect x="14" y="40" width="28" height="40" fill="#F6D27A" ${SK}/><rect x="42" y="28" width="26" height="52" fill="#F2A497" ${SK}/>
+    <rect x="68" y="46" width="26" height="34" fill="#B9DAA5" ${SK}/><rect x="94" y="34" width="24" height="46" fill="#FFFCF6" ${SK}/>
+    <g fill="#A8D3E6" stroke="#3E3A39" stroke-width="2"><rect x="21" y="50" width="14" height="10"/><rect x="48" y="38" width="14" height="10"/><rect x="48" y="56" width="14" height="10"/><rect x="74" y="54" width="14" height="10"/><rect x="100" y="44" width="12" height="10"/><rect x="100" y="60" width="12" height="10"/></g>
+    <path d="M14 40l14-8 14 8M94 34l12-8 12 8" fill="none" ${SK}/>
+    ${SEA}`,
+  naminoue:`<rect width="200" height="100" fill="#E6F2DE"/>
+    <path d="M70 100V48q30-14 70-6l20 58z" fill="#D9CFC0" ${SK}/>
+    <path d="M88 48l26-16 26 16z" fill="#F2A497" ${SK}/><rect x="94" y="48" width="40" height="16" fill="#FFFCF6" ${SK}/>
+    <g transform="translate(30 46)"><path d="M0 4q16-6 34 0" fill="none" stroke="#3E3A39" stroke-width="9" stroke-linecap="round"/><path d="M0 4q16-6 34 0" fill="none" stroke="#F2A497" stroke-width="4" stroke-linecap="round"/>
+      <path d="M4 12h26" stroke="#3E3A39" stroke-width="3"/><path d="M8 4v38M26 4v38" stroke="#3E3A39" stroke-width="8" stroke-linecap="round"/><path d="M8 4v38M26 4v38" stroke="#F2A497" stroke-width="3" stroke-linecap="round"/></g>
+    <path d="M0 88h70" stroke="#3E3A39" stroke-width="3"/><rect x="0" y="88" width="70" height="12" fill="#FCF0CF" ${SK}/>
+    <path d="M160 90q10-6 20 0t20 0V100h-40z" fill="#A8D3E6" ${SK}/>
+    <circle cx="176" cy="22" r="10" fill="#F6D27A" ${SK} class="a-float"/>`,
+  onoyama:`<rect width="200" height="100" fill="#E6F2DE"/>
+    <circle cx="28" cy="22" r="10" fill="#F6D27A" ${SK} class="a-float"/>
+    <rect x="34" y="34" width="28" height="52" fill="#FFFCF6" ${SK}/><path d="M34 34l14-12 14 12" fill="#F2A497" ${SK}/>
+    <path d="M38 50h20M38 64h20M38 78h20" stroke="#3E3A39" stroke-width="2"/>
+    <path d="M62 40q40 4 60 26t56 20" fill="none" stroke="#3E3A39" stroke-width="13" stroke-linecap="round"/>
+    <path d="M62 40q40 4 60 26t56 20" fill="none" stroke="#A8D3E6" stroke-width="7" stroke-linecap="round"/>
+    <g class="a-bob"><circle cx="84" cy="34" r="6" fill="#F2A497" ${SK}/></g>
+    <circle cx="160" cy="40" r="18" fill="#B9DAA5" ${SK}/><path d="M160 58v28" stroke="#3E3A39" stroke-width="4"/>
+    <rect x="0" y="86" width="200" height="14" fill="#B9DAA5" ${SK}/>`,
+  parco:`<rect width="200" height="100" fill="#E2F1F7"/>
+    <rect x="16" y="36" width="140" height="44" rx="6" fill="#FFFCF6" ${SK}/>
+    <path d="M16 50h140" stroke="#3E3A39" stroke-width="3"/>
+    <path d="M24 50q6 8 12 0 6 8 12 0 6 8 12 0 6 8 12 0 6 8 12 0 6 8 12 0 6 8 12 0 6 8 12 0 6 8 12 0 6 8 12 0 6 8 12 0" fill="#F6D27A" stroke="#3E3A39" stroke-width="2"/>
+    <g fill="#A8D3E6" stroke="#3E3A39" stroke-width="2"><rect x="30" y="62" width="22" height="18"/><rect x="62" y="62" width="22" height="18"/><rect x="118" y="62" width="22" height="18"/></g>
+    <rect x="92" y="60" width="18" height="20" fill="#B9DAA5" stroke="#3E3A39" stroke-width="2"/>
+    <g class="a-float"><path d="M164 28h22l-3 26h-16z" fill="#F2A497" ${SK}/><path d="M170 28q0-8 5-8t5 8" fill="none" ${SK}/></g>
+    ${SEA}`,
+  kokusai:`<rect width="200" height="100" fill="#FCF0CF"/>
+    <path d="M0 20q50 12 100 0t100 0" fill="none" stroke="#3E3A39" stroke-width="2"/>
+    <g ${SK}><path d="M18 22l6 10 6-8z" fill="#F2A497"/><path d="M48 26l6 10 6-9z" fill="#A8D3E6"/><path d="M78 24l6 10 6-10z" fill="#B9DAA5"/><path d="M110 22l6 10 6-10z" fill="#F2A497"/><path d="M140 25l6 10 6-9z" fill="#F6D27A"/><path d="M170 24l6 10 6-8z" fill="#A8D3E6"/></g>
+    <rect x="10" y="44" width="56" height="42" fill="#FFFCF6" ${SK}/><rect x="72" y="38" width="56" height="48" fill="#FFFCF6" ${SK}/><rect x="134" y="44" width="56" height="42" fill="#FFFCF6" ${SK}/>
+    <path d="M10 44h56v10q-7 6-14 0-7 6-14 0-7 6-14 0-7 6-14 0z" fill="#F2A497" ${SK}/>
+    <path d="M72 38h56v10q-7 6-14 0-7 6-14 0-7 6-14 0-7 6-14 0z" fill="#A8D3E6" ${SK}/>
+    <path d="M134 44h56v10q-7 6-14 0-7 6-14 0-7 6-14 0-7 6-14 0z" fill="#B9DAA5" ${SK}/>
+    <g class="a-bob"><path d="M92 86v-14q0-8 8-8t8 8v14z" fill="#F6D27A" ${SK}/><circle cx="96" cy="72" r="1.6" fill="#3E3A39"/><circle cx="104" cy="72" r="1.6" fill="#3E3A39"/></g>
+    <rect x="0" y="86" width="200" height="14" fill="#D9CFC0" ${SK}/>`
+};
+const SPOTS = [
+  {id:'umikaji', day:0, q:'瀬長島ウミカジテラス', bg:'#FBE3DE',
+    title:'瀨長島 Umikaji Terrace', hint:'看飛機吃鬆餅', jp:'瀬長島ウミカジテラス',
+    desc:'機場旁小島上的白色階梯式商店街，餐廳、甜點和雜貨店面向大海，飛機就從頭頂低空起降。',
+    info:[['營業時間','約 10:00–21:00（依店家不同），全年無休'],['地址','沖縄県豊見城市瀬長174-6'],['停車','島上有免費停車場，假日下午容易滿'],['小提醒','人氣鬆餅店常要等，先去登記再逛；坡道和階梯多，推車會比較累']]},
+  {id:'churaumi', day:1, q:'沖縄美ら海水族館', bg:'#E2F1F7',
+    title:'沖繩美麗海水族館', hint:'一開門就進場', jp:'沖縄美ら海水族館',
+    desc:'「黑潮之海」大水槽裡有鯨鯊和鬼蝠魟，大片玻璃前小朋友會看到不想走。館外的海豚劇場和海牛館都免費。',
+    info:[['營業時間','08:30–18:30（最後入館 17:30）'],['地址','沖縄県国頭郡本部町石川424（海洋博公園內）'],['門票','大人 ¥2,180・國中小 ¥710・6 歲以下免費'],['小提醒','館內有哺乳室、尿布台，可借推車；鯨鯊餵食秀時間看當天公告']]},
+  {id:'kishimoto', day:1, q:'きしもと食堂 本店', bg:'#FCF0CF',
+    title:'岸本食堂', hint:'百年沖繩麵老店', jp:'きしもと食堂 本店',
+    desc:'1905 年創業，用傳統木灰水做的手打麵條，柴魚湯頭清爽，配上三層肉，是本部町的代表味道。',
+    info:[['營業時間','11:00–17:00（賣完提早收），週三公休'],['地址','沖縄県国頭郡本部町渡久地5'],['小提醒','本店座位少常排隊；13 人可改去「八重岳店」（本部町伊野波350-1），比較好停車也比較好坐']]},
+  {id:'chibikko', day:1, q:'海洋博公園 ちびっことりで', bg:'#E6F2DE',
+    title:'兒童樂園 ちびっことりで', hint:'免費網子遊具', jp:'海洋博公園 ちびっことりで',
+    desc:'海洋博公園裡以沖繩海洋為主題的大型網狀遊具，分成 4 區可以爬、跳、溜，免費也不用預約。',
+    info:[['適合年齡','3–12 歲（部分區域 6–12 歲）'],['位置','海洋博公園內，從水族館走過去就到'],['小提醒','下雨或遊具濕的時候會暫停；1–2 歲寶寶要大人在旁邊陪']]},
+  {id:'bise', day:1, q:'備瀬のフクギ並木', bg:'#E6F2DE',
+    title:'備瀨福木林道', hint:'坐水牛車慢慢逛', jp:'備瀬のフクギ並木',
+    desc:'古老福木圍繞的小村落，綠色樹蔭像隧道一樣，一路走到海邊的備瀨崎，很適合推車散步。',
+    info:[['參觀','免費、全天開放'],['地址','沖縄県国頭郡本部町備瀬'],['水牛車','約 20 分鐘，4 人 ¥2,000、每多 1 人 ¥500；只在週六日 11:00–15:30（3/14 是週日，剛好有）'],['腳踏車','入口附近租借，2 小時約 ¥300 起'],['小提醒','這裡是當地人的住家，請小聲、不要進到民宅；村口免費停車位少，可停附近收費停車場']]},
+  {id:'neopark', day:2, q:'ネオパークオキナワ', bg:'#FBE3DE',
+    title:'名護 Neo Park', hint:'鳥兒就在腳邊', jp:'ネオパークオキナワ（名護自然動植物公園）',
+    desc:'紅鶴、鵜鶘和各種水鳥直接在步道上散步，買飼料就能近距離餵食；還有繞園的小火車「沖繩輕便鐵道」。',
+    info:[['營業時間','09:30–17:30（最後入園 17:00）'],['地址','沖縄県名護市名護4607-41'],['門票','大人 ¥3,100・4 歲～國小 ¥2,100・未滿 4 歲免費（含小火車）'],['小提醒','從許田 IC 開車約 15 分鐘；小火車班次依當天公告']]},
+  {id:'ufuya', day:2, q:'百年古家 大家 名護', bg:'#FCF0CF',
+    title:'百年古家 大家', hint:'先打電話訂位', jp:'百年古家 大家（うふやー）',
+    desc:'百年以上的紅瓦古民家，庭園裡有小瀑布和綠意，招牌是阿古豬涮涮鍋和自家製麵的沖繩麵。',
+    info:[['營業時間','午餐 11:00–15:30（LO 15:00）・晚餐 17:30–21:00'],['地址','沖縄県名護市中山90'],['電話','0980-53-0280'],['停車','免費停車場約 120 台'],['小提醒','13 人一起去建議先訂位；等位時可以逛旁邊的伴手禮店']]},
+  {id:'americanv', day:2, q:'美浜アメリカンビレッジ', bg:'#E2F1F7',
+    title:'北谷美國村', hint:'海邊看夕陽', jp:'美浜アメリカンビレッジ',
+    desc:'色彩繽紛的美式建築裡有餐廳、服飾和雜貨店，走到西側海邊步道就能看夕陽。',
+    info:[['營業時間','依店家不同，多數約 10:00–22:00'],['地址','沖縄県中頭郡北谷町美浜9-1'],['停車','有免費的町營停車場'],['小提醒','3 月中日落大約 18:40；有哺乳室，可租推車']]},
+  {id:'naminoue', day:3, q:'波上宮', bg:'#E6F2DE',
+    title:'波上宮', hint:'海邊懸崖上的神社', jp:'波上宮',
+    desc:'沖繩的總鎮守神社，蓋在面海的懸崖上，從旁邊的波之上海灘往上看最漂亮。',
+    info:[['參拜','24 小時；授與所（買御守）約 08:00–16:30'],['地址','沖縄県那覇市若狭1-25-11'],['停車','神社停車場約 20 台免費，滿了可停旁邊的若狹海濱公園'],['小提醒','早上人少好停車，拍照也比較不擠']]},
+  {id:'onoyama', day:3, q:'奥武山公園', bg:'#E6F2DE',
+    title:'奧武山公園', hint:'溜滑梯放電', jp:'奥武山公園',
+    desc:'那霸市中心的大型運動公園，有兒童遊具區和大片草地，園內還有沖繩縣護國神社。',
+    info:[['開放','全天、免費'],['地址','沖縄県那覇市奥武山町'],['交通','開車從波上宮約 5–10 分鐘；單軌電車「奧武山公園站」也能到'],['小提醒','停車位不算多，早點到比較好停']]},
+  {id:'parco', day:3, q:'サンエー浦添西海岸 PARCO CITY', bg:'#E2F1F7',
+    title:'PARCO CITY', hint:'吹冷氣好推車', jp:'サンエー浦添西海岸 PARCO CITY',
+    desc:'面海的大型購物中心，約 250 間店，有美食街、超市和阿卡將本舖，下雨天也不怕。',
+    info:[['營業時間','多數店家 10:00–22:00'],['地址','沖縄県浦添市西洲3-1-1'],['停車','免費，約 4,000 台'],['小提醒','阿卡將本舖可以補尿布、副食品；海側的美食區座位多，13 人比較好坐']]},
+  {id:'kokusai', day:3, q:'国際通り 那覇', bg:'#FCF0CF',
+    title:'國際通', hint:'伴手禮一次買齊', jp:'国際通り',
+    desc:'那霸最熱鬧的大街，約 1.6 公里，兩旁都是伴手禮店、沖繩料理和甜點店。',
+    info:[['營業時間','依店家不同，多數約 10:00–22:00'],['位置','那覇市 牧志～松尾一帶'],['小提醒','晚上人多，小孩要牽好；附近停車多是收費停車場，從飯店走過去最方便']]}
+];
+const SPOT_BY_Q = Object.fromEntries(SPOTS.map(s=>[s.q, s]));
 
 function hashStr(s){let h=5381;for(let i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))|0;return (h>>>0).toString(36)}
 const clone = o => JSON.parse(JSON.stringify(o));
@@ -956,7 +1153,7 @@ function showDay(i, animate){
             <p>${esc(it.p)}</p>
             ${it.tips&&it.tips.length?`<ul class="tips">${it.tips.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}
             <div class="tags">${(it.tags||[]).filter(([k2,l])=>l.trim()||TAG_ICON[k2]).map(([k2,l])=>`<span class="tag ${k2}">${TAG_ICON[k2]?`<svg aria-hidden="true"><use href="#${TAG_ICON[k2]}"/></svg>`:''}${esc(l)}</span>`).join('')}${costTags(i,k)}</div>
-            ${it.places&&it.places.length?`<div class="maplinks">${it.places.map((p,j)=>`<a class="maplink" href="${gmap(p.q)}" target="_blank" rel="noopener" aria-label="在 Google 地圖開啟 ${esc(p.n)}">${nums[k][j]?`<span class="pin-s d${i+1}" aria-hidden="true">${nums[k][j]}</span>`:''}${esc(p.n)}<span class="ext" aria-hidden="true">Google 地圖 ↗</span></a>`).join('')}</div>`:''}
+            ${it.places&&it.places.length?`<div class="maplinks">${it.places.map((p,j)=>`<a class="maplink" href="${gmap(p.q)}" target="_blank" rel="noopener" aria-label="在 Google 地圖開啟 ${esc(p.n)}">${nums[k][j]?`<span class="pin-s d${i+1}" aria-hidden="true">${nums[k][j]}</span>`:''}${esc(p.n)}<span class="ext" aria-hidden="true">Google 地圖 ↗</span></a>${SPOT_BY_Q[p.q]?`<a class="maplink intro" href="#spot-${SPOT_BY_Q[p.q].id}" data-spot="${SPOT_BY_Q[p.q].id}">看介紹 →</a>`:''}`).join('')}</div>`:''}
           </div>
         </li>`).join('')}
     </ol>
@@ -1406,6 +1603,49 @@ document.getElementById('wx-days').addEventListener('click', e=>{
 });
 loadWeather();
 
+/* ========== 景點介紹 ========== */
+const spotFilter = document.getElementById('spot-filter');
+const spotList = document.getElementById('spot-list');
+let spotDay = -1;
+const dayLabel = i => `Day ${i+1}・${TRIP_DATES[i].slice(5).replace('-','/').replace(/^0/,'')}`;
+function renderSpots(animate){
+  const days = [...new Set(SPOTS.map(s=>s.day))];
+  const btn = (d, label, dot) => `<button type="button" data-spotday="${d}" aria-pressed="${spotDay===d}">${dot}${label}</button>`;
+  spotFilter.innerHTML = btn(-1, '全部', '') + days.map(i=>btn(i, dayLabel(i), `<span class="dot d${i+1}" aria-hidden="true"></span>`)).join('');
+  spotList.innerHTML = SPOTS.filter(s=>spotDay===-1 || s.day===spotDay).map(s=>`
+    <article class="spot" id="spot-${s.id}">
+      <div class="art" style="background:${s.bg}" aria-hidden="true">
+        <svg viewBox="0 0 200 100" preserveAspectRatio="xMidYMid slice">${SPOT_ART[s.id]}</svg>
+        <span class="day-chip d${s.day+1}">${dayLabel(s.day)}</span>
+      </div>
+      <div class="body">
+        <h3>${esc(s.title)} <small>・ ${esc(s.hint)}</small></h3>
+        <p class="jp" lang="ja">${esc(s.jp)}</p>
+        <p class="desc">${esc(s.desc)}</p>
+        <ul>${s.info.map(([k,v])=>`<li><b>${esc(k)}：</b>${esc(v)}</li>`).join('')}</ul>
+        <a class="maplink" href="${gmap(s.q)}" target="_blank" rel="noopener" aria-label="在 Google 地圖開啟 ${esc(s.title)}">${esc(s.title)}<span class="ext" aria-hidden="true">Google 地圖 ↗</span></a>
+      </div>
+    </article>`).join('');
+  if(animate && !reduceMotion.matches){
+    spotList.classList.remove('bounce-in'); void spotList.offsetWidth; spotList.classList.add('bounce-in');
+  }
+}
+renderSpots(false);
+spotFilter.addEventListener('click', e=>{
+  const b = e.target.closest('[data-spotday]'); if(!b) return;
+  spotDay = +b.dataset.spotday; renderSpots(true);
+});
+// 行程卡片上的「看介紹」：切到那一天並捲到卡片
+document.addEventListener('click', e=>{
+  const a = e.target.closest('a[data-spot]'); if(!a) return;
+  const s = SPOTS.find(x=>x.id===a.dataset.spot); if(!s) return;
+  e.preventDefault();
+  if(spotDay !== -1 && spotDay !== s.day){ spotDay = s.day; renderSpots(false); }
+  const card = document.getElementById('spot-' + s.id);
+  card.scrollIntoView({behavior: reduceMotion.matches ? 'auto' : 'smooth', block:'start'});
+  card.classList.remove('flash'); void card.offsetWidth; card.classList.add('flash');
+});
+
 /* ========== 景點地圖（Leaflet ＋ OpenStreetMap，免金鑰） ========== */
 const mapFilter = document.getElementById('map-filter');
 const mapBox = document.getElementById('leaflet');
@@ -1572,7 +1812,7 @@ function renderCost(){
 
   const cats = Object.keys(COST_CAT);
   const max = Math.max(...cats.map(k=>byCat[k] || 0), 1);
-  const color = {ticket:'var(--water)', meal:'var(--yellow)', car:'var(--green)', fuel:'var(--coral)', hotel:'var(--green)', flight:'var(--water)'};
+  const color = {ticket:'var(--water)', meal:'var(--yellow)', car:'var(--green)', fuel:'var(--coral)', hotel:'var(--green)'};
   document.getElementById('cost-bars').innerHTML = cats.map(k=>{
     const v = byCat[k] || 0, todo = !v && todoCats.has(k);
     return `<div class="cbar${todo?' todo':''}"><span>${COST_CAT[k]}</span>
