@@ -282,6 +282,52 @@ footer svg{width:120px;height:auto;display:block;margin:0 auto 6px}
 .day-wx .ic{width:24px;height:24px;flex:none}
 @media (min-width:640px){ .wx-day .ic{width:48px;height:48px} }
 
+/* ---------- Google 地圖連結＆景點編號 ---------- */
+.maplinks{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;padding-top:8px;border-top:2px dotted var(--ink)}
+.maplink{
+  display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:3px 12px 3px 4px;
+  border:2px solid var(--ink);border-radius:999px;background:var(--paper);text-decoration:none;font-size:14px;
+  transition:transform .15s, background .15s;
+}
+.maplink:hover{background:var(--yellow-l)}
+.maplink:active{transform:scale(.95)}
+.maplink:focus-visible{outline:3px dashed var(--coral);outline-offset:2px}
+.maplink .ext{font-size:12px;border-left:2px dotted var(--ink);padding-left:6px}
+.pin-s,.pin{
+  display:inline-grid;place-items:center;border:2px solid var(--ink);border-radius:50%;
+  font-variant-numeric:tabular-nums;line-height:1;color:var(--ink);
+}
+.pin-s{width:26px;height:26px;font-size:13px;flex:none}
+.d1{background:var(--coral)} .d2{background:var(--water)} .d3{background:var(--green)} .d4{background:var(--yellow)} .d5{background:var(--paper)}
+
+/* ---------- 景點地圖 ---------- */
+.map-filter{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.map-filter button{
+  display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:3px 12px 3px 6px;
+  border:2px solid var(--ink);border-radius:999px;background:var(--paper);font-size:14px;
+  transition:transform .15s, background .15s;
+}
+.map-filter button:first-child{padding-left:12px}
+.map-filter button[aria-pressed="true"]{background:var(--yellow);transform:translateY(-2px)}
+.map-filter .dot{width:16px;height:16px;border:2px solid var(--ink);border-radius:50%}
+.map-wrap{border:var(--line);border-radius:var(--r-lg);overflow:hidden;background:var(--water-l);position:relative;z-index:0}
+#leaflet{height:420px;width:100%;font-family:inherit}
+#leaflet .map-msg{height:100%;display:grid;place-items:center;text-align:center;padding:20px;font-size:15px}
+.pin{width:30px;height:30px;font-size:14px;border-width:3px;box-sizing:border-box}
+.pin.area{border-style:dashed}
+.leaflet-container{font-family:inherit;font-size:14px}
+.leaflet-popup-content-wrapper{border:3px solid var(--ink);border-radius:16px;box-shadow:none;background:var(--paper);color:var(--ink)}
+.leaflet-popup-tip{border:3px solid var(--ink);box-shadow:none;background:var(--paper)}
+.leaflet-popup-content{margin:10px 14px;line-height:1.5}
+.leaflet-popup-content .pop-day{display:inline-block;font-size:12px;border:2px solid var(--ink);border-radius:999px;padding:0 8px}
+.leaflet-popup-content .pop-name{display:block;font-size:16px;margin:4px 0 2px}
+.leaflet-popup-content .pop-what{display:block;font-size:13px;margin-bottom:6px}
+.leaflet-popup-content a.maplink{color:var(--ink);padding-left:12px}
+.leaflet-bar a{color:var(--ink)}
+.leaflet-touch .leaflet-bar{border:3px solid var(--ink)}
+.map-note{margin-top:10px;font-size:14px}
+@media (min-width:640px){ #leaflet{height:520px} }
+
 /* ---------- 確認視窗 ---------- */
 .modal{position:fixed;inset:0;z-index:100;background:rgba(62,58,57,.35);display:grid;place-items:center;padding:20px}
 .modal[hidden]{display:none}
@@ -321,6 +367,7 @@ footer svg{width:120px;height:auto;display:block;margin:0 auto 6px}
     <li><a class="link" href="#flights">航班</a></li>
     <li><a class="link" href="#weather">天氣</a></li>
     <li><a class="link" href="#days">行程</a></li>
+    <li><a class="link" href="#map">地圖</a></li>
     <li><a class="link" href="#todo">待辦</a></li>
     <li><a class="link" href="#stay">住宿</a></li>
   </ul>
@@ -512,6 +559,14 @@ footer svg{width:120px;height:auto;display:block;margin:0 auto 6px}
     <div id="day-panel" role="tabpanel" aria-live="polite"></div>
   </section>
 
+  <!-- ========== 景點地圖 ========== -->
+  <section id="map">
+    <h2 class="sec-title"><span class="dot" style="background:#B9DAA5"><svg viewBox="0 0 24 24"><path d="M12 22s-7-7.2-7-12a7 7 0 0 1 14 0c0 4.8-7 12-7 12z" fill="#F2A497" stroke="#3E3A39" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="10" r="2.6" fill="#FFFCF6" stroke="#3E3A39" stroke-width="2"/></svg></span>景點地圖</h2>
+    <div class="map-filter" id="map-filter" role="group" aria-label="選擇要顯示哪一天的景點"></div>
+    <div class="map-wrap"><div id="leaflet" role="region" aria-label="沖繩景點地圖"><p class="map-msg">地圖載入中…</p></div></div>
+    <p class="map-note">位置為大致標示，號碼和每日行程卡片上的一樣。點標記可以開啟 Google 地圖導航；虛線框的標記是飯店區域（飯店尚未確定）。</p>
+  </section>
+
   <!-- ========== 待辦 ========== -->
   <section id="todo">
     <h2 class="sec-title"><span class="dot" style="background:#B9DAA5"><svg><use href="#i-check"/></svg></span>出發前待辦</h2>
@@ -616,17 +671,17 @@ function askConfirm(msg){
     d:'3/13', w:'六', title:'抵達那霸 ➔ 南部輕鬆暖身 ➔ 進駐中部飯店', tagline:'看飛機、吃鬆餅，慢慢北上',
     icon:'plane',
     items:[
-      {t:'12:30–14:30', h:'機場會合、搭接駁車取車', p:'13 人辦手續與裝安全座椅約需 1.5 小時。', tips:['先在機場便利商店買飯糰／麵包給小孩墊胃'], tags:[['bus','接駁車'],['car','取車']]},
-      {t:'15:00–17:00', h:'瀨長島 Umikaji Terrace', must:true, p:'離機場僅 15 分鐘。看海、看飛機起降，吃幸福鬆餅或塔可飯，小朋友看飛機超興奮。', tips:['階梯較多，建議用背巾或輕便推車'], tags:[['car','開車 15 分'],['walk','階梯多']]},
-      {t:'17:00–18:30', h:'北上恩納村／名護海濱飯店 Check-in', p:'車程約 1 小時。晚餐直接在飯店享用 Buffet，或附近居酒屋。', tips:['居酒屋建議提前訂位包廂','備案：沖繩阿拉科喬飯店，距機場約 20–30 分鐘'], tags:[['car','開車 約 1 小時'],['info','需訂位']]}
+      {t:'12:30–14:30', h:'機場會合、搭接駁車取車', places:[{n:'那霸機場',q:'那覇空港',g:[26.1967,127.6490]}], p:'13 人辦手續與裝安全座椅約需 1.5 小時。', tips:['先在機場便利商店買飯糰／麵包給小孩墊胃'], tags:[['bus','接駁車'],['car','取車']]},
+      {t:'15:00–17:00', h:'瀨長島 Umikaji Terrace', places:[{n:'瀨長島 Umikaji Terrace',q:'瀬長島ウミカジテラス',g:[26.1770,127.6413]}], must:true, p:'離機場僅 15 分鐘。看海、看飛機起降，吃幸福鬆餅或塔可飯，小朋友看飛機超興奮。', tips:['階梯較多，建議用背巾或輕便推車'], tags:[['car','開車 15 分'],['walk','階梯多']]},
+      {t:'17:00–18:30', h:'北上恩納村／名護海濱飯店 Check-in', places:[{n:'恩納村（飯店區域）',q:'恩納村',g:[26.4974,127.8536],area:true}], p:'車程約 1 小時。晚餐直接在飯店享用 Buffet，或附近居酒屋。', tips:['居酒屋建議提前訂位包廂','備案：沖繩阿拉科喬飯店，距機場約 20–30 分鐘'], tags:[['car','開車 約 1 小時'],['info','需訂位']]}
     ]
   },
   {
     d:'3/14', w:'日', title:'海洋博公園全攻略', tagline:'推車極度友善的一天',
     icon:'shark',
     items:[
-      {t:'09:30–13:30', h:'沖繩美麗海水族館', must:true, p:'建議一開門就進場避開人潮。黑潮之海大水槽、免費海豚劇場、海龜館與海牛館，全程無障礙坡道，推車非常好推。', tips:['午餐：館內「Inoh 餐廳」看海吃自助餐','或附近「岸本食堂」吃沖繩麵'], tags:[['car','開車'],['walk','推車友善']]},
-      {t:'14:00–16:30', h:'兒童樂園（ちびっことりで）或 備瀨福木林道', p:'林道入口可租腳踏車或坐水牛車，氣氛悠閒，適合 1～5 歲小孩放電與午睡。', tags:[['walk','步行'],['bike','腳踏車／水牛車']]},
+      {t:'09:30–13:30', h:'沖繩美麗海水族館', places:[{n:'美麗海水族館',q:'沖縄美ら海水族館',g:[26.6944,127.8780]},{n:'岸本食堂',q:'きしもと食堂 本店',g:[26.6603,127.8959]}], must:true, p:'建議一開門就進場避開人潮。黑潮之海大水槽、免費海豚劇場、海龜館與海牛館，全程無障礙坡道，推車非常好推。', tips:['午餐：館內「Inoh 餐廳」看海吃自助餐','或附近「岸本食堂」吃沖繩麵'], tags:[['car','開車'],['walk','推車友善']]},
+      {t:'14:00–16:30', h:'兒童樂園（ちびっことりで）或 備瀨福木林道', places:[{n:'海洋博公園 兒童樂園',q:'海洋博公園 ちびっことりで',g:[26.6897,127.8767]},{n:'備瀨福木林道',q:'備瀬のフクギ並木',g:[26.7014,127.8800]}], p:'林道入口可租腳踏車或坐水牛車，氣氛悠閒，適合 1～5 歲小孩放電與午睡。', tags:[['walk','步行'],['bike','腳踏車／水牛車']]},
       {t:'17:30', h:'返回飯店享受設施', p:'3 月還不能下海，許多大型海濱飯店有室內溫水泳池或大浴場。', tags:[['car','開車']]}
     ]
   },
@@ -634,9 +689,9 @@ function askConfirm(msg){
     d:'3/15', w:'一', title:'特色公園放電 ➔ 美國村逛街吃美食', tagline:'餵動物、吃阿古豬、看夕陽',
     icon:'wheel',
     items:[
-      {t:'10:00–12:00', h:'名護自然動植物公園（Neo Park）', must:true, p:'鳥類與小動物幾乎都放養在步道上，5 歲與 2 歲小孩可以超近距離餵食；園區平坦好推車。', tips:['可以搭小火車繞園'], tags:[['car','開車'],['train','小火車'],['walk','推車友善']]},
-      {t:'12:30–14:00', h:'午餐：百年古家 大家', p:'名護人氣老宅餐廳，吃阿古豬沖繩麵，庭園造景很美。', tags:[['car','開車'],['info','需提前訂位']]},
-      {t:'15:00–18:30', h:'北谷美國村', must:true, p:'異國風情好拍照，沿海邊步道散步看夕陽、逛街買伴手禮；晚餐直接在美國村解決，選擇多不怕小孩挑食。', tags:[['car','南下開車'],['walk','海邊散步']]},
+      {t:'10:00–12:00', h:'名護自然動植物公園（Neo Park）', places:[{n:'Neo Park',q:'ネオパークオキナワ',g:[26.6118,127.9910]}], must:true, p:'鳥類與小動物幾乎都放養在步道上，5 歲與 2 歲小孩可以超近距離餵食；園區平坦好推車。', tips:['可以搭小火車繞園'], tags:[['car','開車'],['train','小火車'],['walk','推車友善']]},
+      {t:'12:30–14:00', h:'午餐：百年古家 大家', places:[{n:'百年古家 大家',q:'百年古家 大家 名護',g:[26.6210,127.9636]}], p:'名護人氣老宅餐廳，吃阿古豬沖繩麵，庭園造景很美。', tags:[['car','開車'],['info','需提前訂位']]},
+      {t:'15:00–18:30', h:'北谷美國村', places:[{n:'北谷美國村',q:'美浜アメリカンビレッジ',g:[26.3174,127.7570]}], must:true, p:'異國風情好拍照，沿海邊步道散步看夕陽、逛街買伴手禮；晚餐直接在美國村解決，選擇多不怕小孩挑食。', tags:[['car','南下開車'],['walk','海邊散步']]},
       {t:'19:30', h:'前往那霸市區飯店 Check-in', p:'車程約 40 分鐘。', tags:[['car','開車 約 40 分']]}
     ]
   },
@@ -644,11 +699,11 @@ function askConfirm(msg){
     d:'3/16', w:'二', title:'波上宮祈福 ➔ 奧武山公園放電 ➔ PARCO CITY 購物', tagline:'那霸＆浦添，每段車程只要 5～15 分鐘',
     icon:'torii',
     items:[
-      {t:'09:00–10:00', h:'波上宮 ＆ 波之上海灘', must:true, p:'早上人潮少好停車。全家參拜、買御守，旁邊海灘讓小孩踩踩沙、看海拍照。', tags:[['car','開車'],['walk','步行']]},
-      {t:'10:15–12:30', h:'奧武山公園', must:true, p:'超受歡迎的長溜滑梯與分齡遊具，5 歲小孩盡情放電，1～2 歲寶寶也有專屬幼兒區；樹蔭多、平坦好推車。', tags:[['car','開車 約 5 分'],['walk','推車友善']]},
+      {t:'09:00–10:00', h:'波上宮 ＆ 波之上海灘', places:[{n:'波上宮',q:'波上宮',g:[26.2206,127.6711]}], must:true, p:'早上人潮少好停車。全家參拜、買御守，旁邊海灘讓小孩踩踩沙、看海拍照。', tags:[['car','開車'],['walk','步行']]},
+      {t:'10:15–12:30', h:'奧武山公園', places:[{n:'奧武山公園',q:'奥武山公園',g:[26.2008,127.6753]}], must:true, p:'超受歡迎的長溜滑梯與分齡遊具，5 歲小孩盡情放電，1～2 歲寶寶也有專屬幼兒區；樹蔭多、平坦好推車。', tags:[['car','開車 約 5 分'],['walk','推車友善']]},
       {t:'12:45–14:15', h:'午餐時間', p:'奧武山公園周邊，或直接前往 PARCO CITY 美食街：座位極多、有面海景觀，13 人分桌坐最方便。', tags:[['car','開車']]},
-      {t:'14:15–18:30', h:'PARCO CITY（浦添西海岸）', p:'吹冷氣逛街採買伴手禮、藥妝，到阿卡將本舖（Akachan Honpo）補貨嬰幼兒用品，小小孩能在推車上安心午睡。', tags:[['car','開車'],['walk','室內好推車']]},
-      {t:'19:00', h:'返回那霸市區飯店', p:'晚餐在飯店附近或國際通周邊解決，晚上整理 13 人的戰利品與行李。', tags:[['car','開車'],['info','建議訂包廂']]}
+      {t:'14:15–18:30', h:'PARCO CITY（浦添西海岸）', places:[{n:'PARCO CITY',q:'サンエー浦添西海岸 PARCO CITY',g:[26.2609,127.6978]}], p:'吹冷氣逛街採買伴手禮、藥妝，到阿卡將本舖（Akachan Honpo）補貨嬰幼兒用品，小小孩能在推車上安心午睡。', tags:[['car','開車'],['walk','室內好推車']]},
+      {t:'19:00', h:'返回那霸市區飯店', places:[{n:'國際通',q:'国際通り 那覇',g:[26.2157,127.6864]}], p:'晚餐在飯店附近或國際通周邊解決，晚上整理 13 人的戰利品與行李。', tags:[['car','開車'],['info','建議訂包廂']]}
     ],
     note:'原本早上的「沖繩世界（玉泉洞）」因洞內階梯多、不能推推車已拿掉，整天節奏更從容；若還是很想去，建議捨棄波上宮或縮短逛街時間。'
   },
@@ -659,7 +714,7 @@ function askConfirm(msg){
       {t:'08:00–09:30', h:'飯店悠閒早餐、最後打包', p:'讓小孩睡飽再起床，大人確認護照、隨身行李與退房手續。', tags:[['info','在飯店']]},
       {t:'09:45', h:'飯店退房出發', p:'那霸平日 9 點後車流漸多。還車點在機場周邊或豐見城，車程約 15～25 分鐘。', tips:['出發前順路加滿油並保留收據'], tags:[['car','開車 15–25 分']]},
       {t:'10:15–10:30', h:'抵達租車公司還車', p:'13 人下車、卸下行李與推車，兩台車檢查外觀與油表，分批搭接駁車前往機場。', tags:[['bus','接駁車']]},
-      {t:'11:00–11:15', h:'那霸機場辦理報到', p:'托運行李、領登機證，過安檢後約有 1 小時在免稅店最後採買，買便當或飯糰上機給小孩吃。', tags:[['walk','步行']]},
+      {t:'11:00–11:15', h:'那霸機場辦理報到', places:[{n:'那霸機場',q:'那覇空港',g:[26.1967,127.6490]}], p:'托運行李、領登機證，過安檢後約有 1 小時在免稅店最後採買，買便當或飯糰上機給小孩吃。', tags:[['walk','步行']]},
       {t:'13:15 / 13:35', h:'各自搭機返台', must:true, p:'台中團 13:15 起飛、14:00 抵達；桃園團 13:35 起飛、14:20 抵達。結束愉快的五天四夜沖繩之旅！', tags:[['plane','台中團 13:15'],['plane','桃園團 13:35']]}
     ]
   }
@@ -733,6 +788,14 @@ DAYS.forEach((day,i)=>{
 
 function esc(s){return s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
 
+// Google 地圖搜尋連結（用日文名稱搜尋最準）
+function gmap(q){ return 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(q); }
+// 每天有座標的地點依序編號，行程卡片與景點地圖使用相同號碼
+function placeNums(day){
+  let c = 0;
+  return day.items.map(it => (it.places || []).map(p => p.g ? ++c : 0));
+}
+
 function showDay(i, animate){
   const day = DAYS[i];
   [...tabs.children].forEach((t,k)=>{
@@ -742,6 +805,7 @@ function showDay(i, animate){
   panel.setAttribute('aria-labelledby','tab-'+i);
   if(remoteWaiting && (!editing || remoteWaiting.i !== i)) takeRemote();
   current = i;
+  const nums = placeNums(day);
   if(editing){ renderEdit(i); }
   else panel.innerHTML = `
     <div class="day-head">
@@ -757,6 +821,7 @@ function showDay(i, animate){
             <p>${esc(it.p)}</p>
             ${it.tips&&it.tips.length?`<ul class="tips">${it.tips.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}
             <div class="tags">${(it.tags||[]).filter(([k2,l])=>l.trim()||TAG_ICON[k2]).map(([k2,l])=>`<span class="tag ${k2}">${TAG_ICON[k2]?`<svg aria-hidden="true"><use href="#${TAG_ICON[k2]}"/></svg>`:''}${esc(l)}</span>`).join('')}</div>
+            ${it.places&&it.places.length?`<div class="maplinks">${it.places.map((p,j)=>`<a class="maplink" href="${gmap(p.q)}" target="_blank" rel="noopener" aria-label="在 Google 地圖開啟 ${esc(p.n)}">${nums[k][j]?`<span class="pin-s d${i+1}" aria-hidden="true">${nums[k][j]}</span>`:''}${esc(p.n)}<span class="ext" aria-hidden="true">Google 地圖 ↗</span></a>`).join('')}</div>`:''}
           </div>
         </li>`).join('')}
     </ol>
@@ -1205,6 +1270,86 @@ document.getElementById('wx-days').addEventListener('click', e=>{
   document.getElementById('days').scrollIntoView({behavior: reduceMotion.matches ? 'auto' : 'smooth'});
 });
 loadWeather();
+
+/* ========== 景點地圖（Leaflet ＋ OpenStreetMap，免金鑰） ========== */
+const mapFilter = document.getElementById('map-filter');
+const mapBox = document.getElementById('leaflet');
+let lmap = null, dayLayers = [], allBounds = null, mapDay = -1;
+
+function renderMapFilter(){
+  const btn = (d, label, dot) => `<button type="button" data-mapday="${d}" aria-pressed="${mapDay===d}">${dot}${label}</button>`;
+  mapFilter.innerHTML = btn(-1, '全部', '') +
+    DAYS.map((day,i)=>btn(i, `Day ${i+1}・${TRIP_DATES[i].slice(5).replace('-','/').replace(/^0/,'')}`, `<span class="dot d${i+1}" aria-hidden="true"></span>`)).join('');
+}
+renderMapFilter();
+
+function buildMap(){
+  const L = window.L;
+  const still = reduceMotion.matches;
+  lmap = L.map(mapBox, {
+    scrollWheelZoom: false, zoomAnimation: !still, fadeAnimation: !still, markerZoomAnimation: !still,
+    attributionControl: true
+  });
+  mapBox.querySelector('.map-msg')?.remove();
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    maxZoom: 19,
+    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors'
+  }).addTo(lmap);
+
+  const all = [];
+  dayLayers = DAYS.map((day,i)=>{
+    const g = L.layerGroup();
+    const nums = placeNums(day), pts = [];
+    day.items.forEach((it,k)=>(it.places||[]).forEach((p,j)=>{
+      if(!p.g) return;
+      pts.push(p.g); all.push(p.g);
+      const icon = L.divIcon({className:'', html:`<span class="pin d${i+1}${p.area?' area':''}">${nums[k][j]}</span>`, iconSize:[30,30], iconAnchor:[15,15], popupAnchor:[0,-14]});
+      L.marker(p.g, {icon, title:`Day ${i+1} ${p.n}`, riseOnHover:true})
+        .bindPopup(`<span class="pop-day d${i+1}">Day ${i+1}・${esc(it.t)}</span>
+          <span class="pop-name">${nums[k][j]}. ${esc(p.n)}</span>
+          <span class="pop-what">${esc(it.h)}</span>
+          <a class="maplink" href="${gmap(p.q)}" target="_blank" rel="noopener">在 Google 地圖開啟 ↗</a>`)
+        .addTo(g);
+    }));
+    if(pts.length > 1) L.polyline(pts, {color:'#3E3A39', weight:3, opacity:.55, dashArray:'2 8', lineCap:'round'}).addTo(g);
+    g.addTo(lmap);
+    return {g, bounds: pts.length ? L.latLngBounds(pts) : null};
+  });
+  allBounds = L.latLngBounds(all);
+  showMapDay(mapDay, false);
+}
+
+function showMapDay(d, animate){
+  mapDay = d;
+  renderMapFilter();
+  if(!lmap) return;
+  dayLayers.forEach((l,i)=>{ if(d === -1 || d === i) l.g.addTo(lmap); else l.g.remove(); });
+  const b = d === -1 ? allBounds : dayLayers[d].bounds;
+  if(b) lmap.fitBounds(b, {padding:[36,36], maxZoom:15, animate: animate && !reduceMotion.matches});
+}
+mapFilter.addEventListener('click', e=>{
+  const b = e.target.closest('[data-mapday]'); if(!b) return;
+  showMapDay(+b.dataset.mapday, true);
+});
+
+function loadLeaflet(){
+  if(window.L){ buildMap(); return; }
+  const fail = ()=>{ mapBox.innerHTML = '<p class="map-msg">地圖暫時無法載入，請稍後重新整理。<br>每個行程卡片上的「Google 地圖」按鈕仍然可以使用。</p>'; };
+  const css = document.createElement('link');
+  css.rel = 'stylesheet'; css.href = 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css';
+  css.onload = ()=>{ if(lmap){ lmap.invalidateSize(); showMapDay(mapDay, false); } };
+  document.head.appendChild(css);
+  const s = document.createElement('script');
+  s.src = 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js';
+  s.onload = ()=>{ try{ buildMap(); }catch(err){ fail(); } };
+  s.onerror = fail;
+  document.head.appendChild(s);
+}
+// 捲到地圖附近才載入，首頁開啟比較快
+const mapIO = new IntersectionObserver(es=>{
+  if(es.some(e=>e.isIntersecting)){ mapIO.disconnect(); loadLeaflet(); }
+}, {rootMargin:'400px 0px'});
+mapIO.observe(mapBox);
 
 /* ========== 選單高亮 ========== */
 const links = [...document.querySelectorAll('.nav a.link')];
